@@ -113,6 +113,19 @@ clients and mappers: apply realm changes through a reviewed upgrade, never by de
 volumes.</p>
 <p>Archive format versions are forward-only for jobs already started; an older job refuses
 content its version cannot carry.</p>
+<h3 id="object-storage-the-minio-community-fork">Object storage: the MinIO community fork</h3>
+<p>MinIO ended community image distribution, so the Compose stack runs
+<a href="https://github.com/pgsty/silo">SILO</a>, the maintained community fork (<code>pgsty/silo</code>, pinned by
+digest). The service is still called <code>minio</code>, with the same S3 API, <code>MINIO_*</code> variables, data
+volume and <code>mc</code> client; only the server binary is named <code>silo</code>, so custom start scripts that call
+<code>minio server</code> must change.</p>
+<p>For an installation that already holds data: back up the <code>minio_data</code> volume first (or mirror the
+buckets with <code>mc mirror</code>), then recreate the service with <code>docker compose up -d minio</code>. The fork
+states that it keeps the on-disk format and reviews its differences in its
+<a href="https://silo.pgsty.com/compatibility/server/">compatibility notes</a>; an upgrade of an existing
+volume from the previous MinIO image has not been tested by this project. Keep the backup until
+you have read old objects through the new service.</p>
+<p>Deployments that point Helm or Compose at their own S3-compatible storage are not affected.</p>
 <h2 id="backups">Backups</h2>
 <p>Back up these; the stack's state is split across them. The procedure, its order and a
 tested restore are in <a href="../operations/backup-recovery.html">backup and recovery</a>.</p>

@@ -572,9 +572,11 @@ the chunk is indexed without context. It is <strong>counted</strong>, not silent
 not break ingestion; look at the per-document counts (and the <code>contextual_retrieval</code> line the
 worker logs at start, which shows whether it is enabled and against which gateway) when recall
 looks poor. The call goes
-to <code>*_LLM_GATEWAY_URL</code> with <code>contextual_model</code>; in the default Compose stack it points at the
-backend's protected endpoint, which the worker has no token for, so contextualization is
-effectively off until a gateway is configured (the gateway overlay does this).</p>
+to <code>*_LLM_GATEWAY_URL</code> with <code>contextual_model</code>. The base Compose stack has no gateway the worker
+can call, so it ships with the feature <strong>off</strong> (<code>RAG_CONTEXTUAL_RETRIEVAL_ENABLED=false</code>) and the
+gateway overlay turns it <strong>on</strong>; set <code>RAG_CONTEXTUAL_MODEL</code> to a model the gateway serves. Because
+the setting reflects what is configured, the &quot;indexed without context&quot; notice means something went
+wrong (wrong model, gateway down), not that the feature was never set up.</p>
 <p><strong>Embedding.</strong> Chunks are embedded in batches of <code>embed_batch_size</code> (32) by the embedding
 service with a 120 s timeout per call; the dimension must equal <code>embedding_dim</code> or the
 chunk fails validation.</p>
