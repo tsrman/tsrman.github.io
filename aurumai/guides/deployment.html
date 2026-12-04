@@ -74,8 +74,9 @@ For every environment variable see the
 <h3 id="requirements">Requirements</h3>
 <p>Docker with Compose v2, Bash and OpenSSL. Free ports 3000, 3001, 3100, 8000, 8001,
 8080 and 8082; the Compose file also uses loopback ports for infrastructure. Plan for
-about 8 GB of free RAM and 15 GB of disk for the base stack; optional RAG models and
-build caches need more.</p>
+about 8 GB of free RAM and 15 GB of disk for the base stack. Knowledge search (profile
+<code>rag</code>) needs about 40 GB of disk more (roughly 25 GB of images and a 13 GB embedding
+model); build caches come on top.</p>
 <h3 id="install">Install</h3>
 <pre><code class="language-bash">git clone https://github.com/tsrman/AurumAI.git &amp;&amp; cd AurumAI
 ./scripts/bootstrap-dev-env.sh                   # creates .env with generated secrets
@@ -161,7 +162,7 @@ session token, so authorization and quota apply.</p>
 </tr>
 <tr>
 <td>Knowledge bases (RAG)</td>
-<td><code>docker compose --profile rag up -d --build</code>; the first model download can take minutes</td>
+<td><code>docker compose --profile rag up -d --build --wait</code>; the first start downloads the embedding model (see <a href="#first-start-of-knowledge-search">first start</a>)</td>
 </tr>
 <tr>
 <td>Reranking of knowledge search</td>
@@ -192,6 +193,21 @@ session token, so authorization and quota apply.</p>
 <p>Each switch is off by default and independent. Capabilities are default-deny, so a
 feature also needs its capability granted to the people who should use it (Admin →
 Users → Groups).</p>
+<h3 id="first-start-of-knowledge-search">First start of knowledge search</h3>
+<p>The first start of the <code>rag</code> profile builds large images and downloads the embedding model
+(about 13 GB) into the <code>reranker_cache</code> volume; on a fresh machine plan for half an hour or
+more, depending on the network. The embedding service (<code>reranker</code>) is <strong>healthy only when the
+model answers</strong>, so <code>--wait</code> returns when search and indexing can work, and
+<code>docker compose --profile rag ps</code> shows <code>starting</code> until then. Documents uploaded before that can
+fail to index; upload them again once the service is healthy. Later starts load the cached
+model in under a minute.</p>
+<p>The download can stop making progress while the container keeps running; Docker does not restart
+it, and <code>--wait</code> fails once the healthcheck gives up after about an hour. Follow
+<code>docker compose --profile rag logs -f reranker</code> and the size of the volume, and if nothing moves for
+many minutes run <code>docker restart aurum-ai-reranker</code>. In the one case we saw, the download went on
+after the restart.</p>
+<p>Infinity's own start-up warm-up (a timing benchmark that added about eleven minutes on a CPU,
+on every start) is off; <code>INFINITY_MODEL_WARMUP=true</code> turns it on.</p>
 <h3 id="publish-on-the-internet">Publish on the internet</h3>
 <p><code>docker-compose.proxy.yml</code> adds Traefik with Let's Encrypt and publishes only ports 80
 and 443:</p>

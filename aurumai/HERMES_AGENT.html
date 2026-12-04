@@ -224,6 +224,12 @@ dependency pinned by hash, with no build tools on the runtime path (packages
 without a wheel cannot be installed). It ships MIT attribution in
 <code>THIRD_PARTY_NOTICES</code>, and <code>AIR_GAPPED.md</code> lists it. <code>hermes update</code> cannot
 reach anything: the sandbox's only way out is hermes-egress.</li>
+<li><strong>Experimental runtime.</strong> A deployment that builds the image itself can set
+<code>HERMES_SANDBOX_RUNTIME=hsr</code> to run <a href="https://github.com/tsrman/hermes-rs">hsr</a>,
+a Rust rewrite of Hermes Agent, behind the same interface
+(<a href="https://github.com/tsrman/AurumAI/blob/main/hermes-sandbox/README.md">differences and what is unverified</a>). The rest of
+this document describes Hermes Agent, which stays the default and the only
+published variant.</li>
 <li><strong>Resources.</strong> CPU, memory and PIDs get their own settings, well above the
 code-skill defaults: initially 2 CPU, 2 GiB of memory and 512 processes. The
 workspace volume for <code>HERMES_HOME</code> and working files has no size limit with
@@ -242,7 +248,9 @@ route answers with one JSON completion through the same checks and quota
 (seen in the spike and covered by route tests; Hermes does not make them on
 every run, so the sandbox acceptance checks only the main call). Hermes also
 tries to fetch model metadata from openrouter.ai; hermes-egress refuses it.</li>
-<li><code>terminal.backend: local</code>: the sandbox is the boundary, with no nested Docker.</li>
+<li><code>terminal.backend: local</code>: the sandbox is the boundary, with no nested Docker.
+<code>terminal.env_passthrough</code> names the proxy and package-manager variables the
+image and <code>start.sh</code> set, which <code>hsr</code> would otherwise withhold from commands.</li>
 <li><code>agent.disabled_toolsets</code>: browser, computer use, web and search, cron and
 kanban, messaging integrations, media generation and <code>clarify</code> (questions to
 the user arrive with phase 4).</li>
