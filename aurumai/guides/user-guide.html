@@ -251,12 +251,41 @@ subfolders; their conversations are kept and return to the recent list.</li>
 </ul>
 <p>The folders you leave open stay open in the same browser.</p>
 <h2 id="history">History</h2>
-<p>The <strong>History</strong> page lists your conversations, newest first. Open one to continue it.
+<p>The <strong>History</strong> page has two tabs. <strong>My conversations</strong> lists yours, newest first; open one
+to continue it.
 A conversation in a folder shows the folder, and once you have folders, <strong>Show</strong> narrows
 the list to one folder or to the conversations outside folders. A folder's filter shows
 that folder only, not its subfolders.
-Conversations are private to you. Your administrator may archive old conversations under the organization's
+Conversations are private to you unless you <a href="#sharing-a-conversation">share</a> one. Your
+administrator may archive old conversations under the organization's
 retention policy.</p>
+<h2 id="sharing-a-conversation">Sharing a conversation</h2>
+<p>You can let colleagues read a conversation. This needs the <strong>Share conversations</strong>
+permission; ask your administrator if you do not see <strong>Share</strong>.</p>
+<ul>
+<li>Choose <strong>Share</strong> in the conversation's menu and find people or groups of your
+organization by name or e-mail. A conversation can be shared with up to 50 of them.</li>
+<li>They see <strong>everything in the conversation</strong>: later messages too, and results obtained
+with your permissions, such as answers drawn from a knowledge base they cannot open.
+Sharing gives them no access to that knowledge base, your skills or your models.</li>
+<li>They can read and copy, not write, answer questions or open an app preview. Your system
+prompt, token counts, costs and folders are not shown to them.</li>
+<li>A shared conversation is marked in your lists. To end access, open <strong>Share</strong> again and
+remove the person or group. Copies they have already made stay theirs.</li>
+<li>Your administrator can see who you share with and end it, without seeing the title or
+the content.</li>
+</ul>
+<h3 id="conversations-shared-with-you">Conversations shared with you</h3>
+<p><strong>History → Shared with me</strong> lists them. Opening one shows it read-only, with the name of
+its owner and of whoever wrote each message. New messages appear within a few seconds
+while the page is open.</p>
+<p><strong>Continue in my copy</strong> makes a conversation of your own with the same messages, images
+and files, which you continue under your own permissions and quota. Nothing you do there
+reaches the original. A copy does not take over the system prompt, agent, knowledge
+bases, skills or Hermes Agent workspace; if you may not use the model, your
+organization's default is used and you are told. The files count as your uploads, so a
+conversation with more than 20 of them, over 200 MB of files or over 2,000 messages
+cannot be copied.</p>
 <h2 id="settings">Settings</h2>
 <p><img src="../assets/screenshots/settings-hermes.png" alt="Settings, with the Hermes Agent sections" /></p>
 <div class="tw"><table>
@@ -297,7 +326,7 @@ retention policy.</p>
 <h2 id="what-you-can-see">What you can see</h2>
 <p>Access is default-deny. Your organization gives you <strong>capabilities</strong> (what you may
 do: send chat messages, create agents, knowledge bases or skills, use the web,
-generate images, use Hermes Agent) and <strong>resource grants</strong> (which models, skills,
+generate images, use Hermes Agent, share conversations) and <strong>resource grants</strong> (which models, skills,
 knowledge bases, agents and workflows you may use). Out of the box a member can send
 chat messages and use what has been granted to them. If something you need is missing,
 ask your administrator.</p>

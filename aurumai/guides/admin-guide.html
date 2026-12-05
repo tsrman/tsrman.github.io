@@ -52,7 +52,7 @@ in <a href="operations.html">Operations</a>.</p>
 that has the <code>org_admin</code> role in Keycloak. People without it cannot enter. The sidebar
 has three groups:</p>
 <ul>
-<li><strong>People</strong>: Users, Groups</li>
+<li><strong>People</strong>: Users, Groups, Shared conversations</li>
 <li><strong>Workspace</strong>: Agents, Skills and tools, Workflows, Knowledge bases, Models</li>
 <li><strong>Monitoring</strong>: Analytics</li>
 </ul>
@@ -76,7 +76,7 @@ and people you add to a group by hand (see <a href="#groups-and-default-permissi
 <tbody>
 <tr>
 <td><code>chat.send</code></td>
-<td>Start and continue conversations (the only default for a new organization)</td>
+<td>Start and continue conversations (default for a new organization)</td>
 </tr>
 <tr>
 <td><code>workspace.agents.create</code></td>
@@ -93,6 +93,10 @@ and people you add to a group by hand (see <a href="#groups-and-default-permissi
 <tr>
 <td><code>sharing.manage</code></td>
 <td>Grant others access to resources (also needs the administrator role)</td>
+</tr>
+<tr>
+<td><code>conversations.share</code></td>
+<td>Let other users and groups read one's own conversations (given to new organizations; grant it to existing ones)</td>
 </tr>
 <tr>
 <td><code>web.access</code></td>
@@ -144,6 +148,15 @@ provisioning from the backend container:</p>
 <pre><code class="language-bash">docker compose exec backend python -m src.cli.provision_org --all           # preview
 docker compose exec backend python -m src.cli.provision_org --all --apply
 </code></pre>
+<h2 id="shared-conversations">Shared conversations</h2>
+<p><strong>People → Shared conversations</strong> lists who lets whom read a conversation: owner,
+recipient, date and the start of the conversation's identifier. Titles and content are not
+shown, and revoking is not a way to read. <strong>Revoke</strong> ends that access on the next request;
+copies the recipient has made are theirs and stay. Deleted conversations are not
+listed: nobody can read them.</p>
+<p>Sharing is limited to people and groups of one organization. Taking the <strong>Share
+conversations</strong> permission away stops new sharing but leaves existing shares: revoke them
+here. A recipient also needs <strong>Send chat messages</strong>.</p>
 <h2 id="models">Models</h2>
 <p><img src="../assets/screenshots/admin-models.png" alt="Models page: defaults and image settings" /></p>
 <p><strong>Models</strong> lists what the gateway publishes. The status bar says whether the gateway

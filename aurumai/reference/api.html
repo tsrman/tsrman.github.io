@@ -150,8 +150,8 @@ browser tokens, and are not a client API.</li>
 </tr>
 <tr>
 <td><code>GET /v1/conversations/{id}</code>, <code>PATCH</code>, <code>DELETE</code></td>
-<td>Read, rename or update, delete. <code>PATCH</code> changes <code>title</code>, <code>system_prompt</code>, <code>temperature</code> and the caller's own <code>metadata</code>; other fields (<code>status</code> included) and the platform's metadata keys <code>agent_definition_id</code> and <code>hermes_agent_definition_id</code> are 400</td>
-<td>owner</td>
+<td>Read (also a <a href="#sharing">viewer</a>), rename or update, delete. <code>PATCH</code> changes <code>title</code>, <code>system_prompt</code>, <code>temperature</code> and the caller's own <code>metadata</code>; other fields (<code>status</code> included) and the platform's metadata keys <code>agent_definition_id</code>, <code>hermes_agent_definition_id</code> and <code>copied_from</code> are 400</td>
+<td>owner (read: also viewer)</td>
 </tr>
 <tr>
 <td><code>POST /v1/conversations/{id}/messages</code></td>
@@ -166,12 +166,12 @@ browser tokens, and are not a client API.</li>
 <tr>
 <td><code>GET /v1/conversations/{id}/turns/active</code>, <code>.../turns/{turn}</code>, <code>.../turns/{turn}/events</code></td>
 <td>Reload and resume a turn</td>
-<td>owner</td>
+<td>owner or viewer</td>
 </tr>
 <tr>
 <td><code>GET /v1/conversations/{id}/turns/{turn}/sources</code></td>
 <td>Web sources cited in a turn</td>
-<td>owner</td>
+<td>owner or viewer</td>
 </tr>
 <tr>
 <td><code>POST /v1/conversations/{id}/executions</code></td>
@@ -185,6 +185,51 @@ browser tokens, and are not a client API.</li>
 </tr>
 </tbody>
 </table></div>
+<h3 id="sharing">Sharing</h3>
+<p>A <strong>viewer</strong> is someone a conversation is shared with, directly or through a group, who has
+<code>chat.send</code>. Viewers read it with a browser token only: a runner or sandbox session token
+never reads through a share. They may read the conversation and its messages, image and
+file content, turns, sources and questions; every other route stays the owner's. A viewer
+gets no system prompt, token counts, costs, folder or agent binding.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method and path</th>
+<th>Purpose</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /v1/conversations/{id}/shares</code>, <code>PUT</code>, <code>DELETE .../shares/{shareId}</code></td>
+<td>List; replace the whole set with <code>{userIds, groupIds}</code> (at most 50); remove one</td>
+<td>owner; adding recipients needs <code>conversations.share</code></td>
+</tr>
+<tr>
+<td><code>GET /v1/share-recipients?search=</code></td>
+<td>Up to 20 users and groups of the organization, two characters or more</td>
+<td><code>conversations.share</code></td>
+</tr>
+<tr>
+<td><code>GET /v1/shared-conversations</code></td>
+<td>Conversations shared with you, by latest activity, with <code>owner</code>; <code>limit</code>, <code>cursor</code></td>
+<td><code>chat.send</code></td>
+</tr>
+<tr>
+<td><code>POST /v1/conversations/{id}/copy</code></td>
+<td>Make a private copy, optionally named with <code>{title}</code>. Returns the new conversation with <code>copiedFrom</code> and, if the source's model is not yours to use, <code>replacedModel</code></td>
+<td>owner or viewer, <code>chat.send</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GET /v1/conversations/{id}</code> adds <code>access</code> (<code>owner</code> or <code>viewer</code>), <code>owner</code> and, per user
+message, <code>author</code>; conversation responses carry <code>shared</code>, true only for the owner of a
+shared conversation. Sharing refusals carry <code>error.code</code>: <code>share_limit</code>,
+<code>share_with_owner</code> and <code>share_search_too_short</code> (422), <code>share_not_allowed</code> (403),
+<code>share_recipient_not_found</code> and <code>share_not_found</code> (404). Copy refusals:
+<code>copy_too_many_messages</code>, <code>copy_too_many_files</code> and <code>copy_too_large</code> (422; 2,000
+messages, 20 files, 200 MB), <code>copy_model_unavailable</code> (409), <code>copy_source_unavailable</code>
+(404), <code>copy_storage_failed</code> (502).</p>
 <h3 id="attachments-images-and-files">Attachments, images and files</h3>
 <div class="tw"><table>
 <thead>
@@ -419,6 +464,10 @@ browser tokens, and are not a client API.</li>
 <tr>
 <td><code>GET /v1/admin/analytics/usage</code></td>
 <td>Usage report</td>
+</tr>
+<tr>
+<td><code>GET /v1/admin/conversation-shares</code>, <code>DELETE .../{shareId}</code></td>
+<td>Who shares with whom, without titles or content; revoke</td>
 </tr>
 <tr>
 <td><code>GET /v1/admin/models</code>, <code>PUT /v1/admin/settings/models</code></td>

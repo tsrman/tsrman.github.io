@@ -81,6 +81,17 @@ permanent-denial/reconnect behavior are covered by relevant tests.</p>
 <code>history.spec.ts</code> and <code>folders.spec.ts</code>, run against a started stack with
 <code>npx playwright test e2e/folders.spec.ts</code>; they use the real backend and stub only the
 model's answer in the browser. CI does not run them.</p>
+<p><code>e2e/sharing.spec.ts</code> is different: it needs answers that the backend stores, so start the
+stack with the deterministic gateway of <code>docker-compose.e2e.yml</code>, including the Admin app on
+port 3100:</p>
+<pre><code class="language-bash">docker compose -f docker-compose.yml -f docker-compose.e2e.yml --profile build build runner skill-sandbox
+docker compose -f docker-compose.yml -f docker-compose.e2e.yml build backend backend-admin frontend admin-ui test-gateway
+docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --no-build backend backend-admin frontend admin-ui
+cd business-ui &amp;&amp; npx playwright test e2e/sharing.spec.ts
+</code></pre>
+<p>It uses the development realm's <code>user</code>, <code>user2</code> and <code>admin</code>. A newly created organization has
+<code>conversations.share</code>; on an installation that existed before the capability, grant it first
+(Admin app, or <code>provision_org</code> preview and apply). Remove the overlay's gateway afterwards.</p>
 <h2 id="harness-and-documentation">Harness and documentation</h2>
 <p>From the repository root, after installing backend and scripts dependencies:</p>
 <pre><code class="language-bash">uv run --project business-backend pytest scripts/tests -q

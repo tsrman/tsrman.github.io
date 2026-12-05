@@ -164,6 +164,13 @@ knowledge bases, agent/workflow resources as appropriate. Access is default-deny
 there is no parallel permission catalog or authoritative settings-based allowlist.
 The organization default model/temperature are configuration, not access grants.
 Same-organization administrative bypass does not bypass RLS or runtime-owner rules.</p>
+<p>A conversation has one owner, and ownership alone allows writing to it. A share
+(<code>conversation_shares</code>, a user or a group of the organization) is a second way to <strong>read</strong>
+one: <code>services/conversation_access.py</code> resolves it on each request, only for browser
+tokens, and only on the listed read routes; a new conversation route is owner-only until a
+table-driven test classifies it. A private copy is a new conversation of the copier with
+its own message rows and objects. The interfaces keep a conversation read through a share
+apart from the reader's own chat state.</p>
 <p>Service calls use <code>get_current_user_or_session</code> and <code>get_service_db_session</code>.
 Browser-only <code>get_current_user</code>/<code>get_org_db_session</code> dependencies must not replace
 those on routers consumed by runner/tool-worker. Service session tokens contain

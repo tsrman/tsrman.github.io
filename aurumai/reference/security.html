@@ -66,7 +66,12 @@ global skills and models. Everything else is turned on by an administrator.</li>
 knowledge bases, agents and workflows) are evaluated <strong>live</strong>: revocation applies to
 the next request, including turns already running.</li>
 <li>Resources are owned: conversations, files and previews are served only to their
-owner, and downloads are always attachments.</li>
+owner, and downloads are always attachments. The one exception is a conversation its
+owner shares: named users and groups of the same organization may <strong>read</strong> it, its
+images and files, with a browser token. A share never allows writing, never opens a
+preview and grants nothing on the resources the answers were drawn from. It is resolved
+on every request, creation and revocation are audited, and an administrator can list and
+revoke shares without reading titles or content.</li>
 </ul>
 <h2 id="tenant-isolation">Tenant isolation</h2>
 <ul>
