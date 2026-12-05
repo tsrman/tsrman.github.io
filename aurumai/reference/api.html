@@ -130,12 +130,27 @@ browser tokens, and are not a client API.</li>
 </tr>
 <tr>
 <td><code>GET /v1/conversations</code>, <code>POST /v1/conversations</code></td>
-<td>List and create</td>
+<td>List and create. <code>?folder=none</code> lists the conversations outside folders, <code>?folder={id}</code> those in one folder (not its subfolders); each conversation carries <code>folderId</code></td>
 <td><code>chat.send</code></td>
 </tr>
 <tr>
+<td><code>PUT /v1/conversations/{id}/folder</code></td>
+<td><code>{folderId}</code> files the conversation in one of your folders; <code>null</code> takes it out. Does not change its activity time</td>
+<td>owner</td>
+</tr>
+<tr>
+<td><code>GET /v1/conversation-folders</code>, <code>POST</code></td>
+<td>Your folders with <code>conversationCount</code>; create with <code>{name, parentId?}</code>. Two levels, 200 folders per user, names of 1-100 characters unique among siblings ignoring case. Refusals carry <code>error.code</code>: <code>folder_name_taken</code> and <code>folder_limit</code> (409), <code>folder_too_deep</code> (422), <code>folder_not_found</code> (404); a bad name is 400</td>
+<td>signed in; own folders only</td>
+</tr>
+<tr>
+<td><code>PATCH /v1/conversation-folders/{id}</code>, <code>DELETE</code></td>
+<td>Rename or move (<code>{name?, parentId?}</code>, <code>parentId: null</code> moves to the top); delete with its subfolders, keeping the conversations</td>
+<td>owner</td>
+</tr>
+<tr>
 <td><code>GET /v1/conversations/{id}</code>, <code>PATCH</code>, <code>DELETE</code></td>
-<td>Read, rename or update, delete</td>
+<td>Read, rename or update, delete. <code>PATCH</code> changes <code>title</code>, <code>system_prompt</code>, <code>temperature</code> and the caller's own <code>metadata</code>; other fields (<code>status</code> included) and the platform's metadata keys <code>agent_definition_id</code> and <code>hermes_agent_definition_id</code> are 400</td>
 <td>owner</td>
 </tr>
 <tr>
@@ -265,7 +280,7 @@ browser tokens, and are not a client API.</li>
 </tr>
 <tr>
 <td><code>POST/PATCH /v1/agent-definitions</code> Hermes-kind fields <code>hermesEgressMode</code> (<code>none</code>/<code>packages</code>/<code>public</code>, null follows the organization), <code>useOrgHermesModel</code>, <code>hermesSkillsScope</code> (<code>all</code>/<code>selected</code>); a Hermes agent may also carry <code>skillIds</code> and <code>knowledgeBaseIds</code></td>
-<td>Lowers, never raises, the organization's internet mode; 422 on an ordinary agent</td>
+<td>Lowers, never raises, the organization's internet mode; refused on an ordinary agent (400 on create, 422 on update)</td>
 <td><code>workspace.agents.create</code> / write grant</td>
 </tr>
 <tr>

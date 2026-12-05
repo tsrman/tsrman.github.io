@@ -159,8 +159,25 @@ tested restore are in <a href="../operations/backup-recovery.html">backup and re
 </tr>
 </tbody>
 </table></div>
-<p><code>docker compose down</code> stops the stack and keeps volumes. <code>docker compose down -v</code> deletes
-them: it is not a repair step.</p>
+<h2 id="stopping">Stopping</h2>
+<p><code>./stop.sh</code> stops a Compose installation and keeps its volumes. The backend creates
+conversation runners through the Docker API, so Compose does not manage them and
+<code>docker compose down</code> alone leaves them, and their network, running. The script stops
+the backend, removes the runners attached to this installation's runner network
+(<code>RUNNER_DOCKER_NETWORK</code>) and runs <code>docker compose down</code>.</p>
+<ul>
+<li>Anything a runner is doing is lost. The script changes nothing while a question may
+be waiting for, or processing, a user's answer, when the database cannot be asked,
+or when runners exist and the database is not running; start it with
+<code>docker compose up -d --wait postgres</code>, or override with <code>./stop.sh --force</code>.</li>
+<li><code>./stop.sh -v</code> also deletes the volumes: it is not a repair step.</li>
+<li>Compose files, project and profiles are selected with <code>COMPOSE_FILE</code>,
+<code>COMPOSE_PROJECT_NAME</code> and <code>COMPOSE_PROFILES</code>; <code>-f</code>, <code>-p</code> and <code>--env-file</code> are not
+accepted.</li>
+<li>Hermes sandboxes, which <code>skill-executor</code> creates and manages, are not removed.</li>
+<li>Runners also survive an upgrade done with <code>docker compose up -d --build</code>, until they
+are reaped.</li>
+</ul>
 <h2 id="data-lifecycle">Data lifecycle</h2>
 <p>Payload tables are partitioned by month. Long-lived data can be <strong>archived</strong>: written as
 verified Parquet and object copies, exported and later restored, by operator-only

@@ -61,12 +61,13 @@ accounts. They are for evaluation only.</p>
 language switcher at the bottom of the sidebar remembers your choice. The
 assistant's own answers are not translated: they follow the language you write in.</p>
 <h2 id="the-chat-window">The chat window</h2>
-<p><img src="../assets/screenshots/chat-empty.png" alt="An empty chat with the agent list, the composer and the pickers" /></p>
+<p><img src="../assets/screenshots/chat-empty.png" alt="An empty chat with the agent list, folders and recent conversations, the composer and the pickers" /></p>
 <ul>
 <li><strong>Sidebar.</strong> <strong>New chat</strong> starts a conversation. <strong>Agents</strong> lists the ordinary chat and
 the agents your administrator created and granted to you, each with its own model,
 instructions, tools and knowledge.
-<strong>History</strong> lists your recent conversations. <strong>Knowledge bases</strong> and <strong>History</strong> below it
+<strong>Folders</strong> holds your <a href="#folders">folders</a>, and <strong>History</strong> below it lists your recent
+conversations that are not in a folder. The <strong>Knowledge bases</strong> and <strong>History</strong> links
 open the pages of the same name. At the bottom are the sidebar toggle, the theme
 switch, the language switcher and sign-out.</li>
 <li><strong>Composer.</strong> Type a message and press Enter to send it (Shift+Enter adds a line;
@@ -233,8 +234,27 @@ handed back the project. A follow-up asks it to keep the app running and share i
 <li>Start a new chat for an unrelated task; a long conversation carries everything before it.</li>
 <li>Treat answers as drafts. The assistant can be wrong, and agents act with the access you have.</li>
 </ul>
+<h2 id="folders">Folders</h2>
+<p>Folders keep your conversations in order. They are yours alone: nobody else sees them,
+and a folder changes nothing about how its conversations answer.</p>
+<ul>
+<li><strong>Create</strong> a folder with the button next to <strong>Folders</strong> in the sidebar. A folder's menu
+adds a subfolder; folders nest one level deep. Names are up to 100 characters and
+unique among neighbouring folders, ignoring case. You can have up to 200 folders.</li>
+<li><strong>File a conversation</strong> by dragging it onto a folder, or with <strong>Move to folder</strong> in its
+menu, which also works with a keyboard or on a touch screen. A conversation is in one
+folder at a time, and it leaves the sidebar's recent list while it is there.</li>
+<li><strong>Take it out</strong> by dragging it back onto the recent list, or choose <strong>No folder</strong> in
+<strong>Move to folder</strong>.</li>
+<li>A folder's menu also renames and moves it. <strong>Delete folder</strong> removes the folder and its
+subfolders; their conversations are kept and return to the recent list.</li>
+</ul>
+<p>The folders you leave open stay open in the same browser.</p>
 <h2 id="history">History</h2>
 <p>The <strong>History</strong> page lists your conversations, newest first. Open one to continue it.
+A conversation in a folder shows the folder, and once you have folders, <strong>Show</strong> narrows
+the list to one folder or to the conversations outside folders. A folder's filter shows
+that folder only, not its subfolders.
 Conversations are private to you. Your administrator may archive old conversations under the organization's
 retention policy.</p>
 <h2 id="settings">Settings</h2>

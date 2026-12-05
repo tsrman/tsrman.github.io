@@ -654,6 +654,10 @@ survive payload movement, <strong>permanent UUID identity registries</strong>
 and message independently of where the payload lives. Foreign keys, unique and idempotency
 keys and RLS reference the registries, so they stay valid when a payload partition is
 archived and later restored.</p>
+<p>Conversation folders (<code>conversation_folders</code>, <code>conversation_folder_items</code>) follow the same
+rule: membership references the registry rather than being a column of <code>conversations</code>, so
+it survives archive purge and the archive format does not change. Both tables are under
+forced RLS, and their composite foreign keys include the owner.</p>
 <p>Two rules follow for anyone writing queries against these tables:</p>
 <ul>
 <li>A <code>messages</code> query must bound <code>created_at</code>; the history read uses the conversation's
@@ -930,7 +934,7 @@ while waiting for the bind.</li>
 except those a durable wait protects (a pending question or confirmation).</li>
 <li><strong>Startup sweeps.</strong> <code>cleanup_stale</code> removes records whose runtime is gone;
 <code>sweep_orphans</code> removes labelled runtime objects whose Redis record is gone, which is
-every runner after a host reboot because Redis has no volume.</li>
+for example every runner left on the host after the Redis data is deleted.</li>
 <li><strong>Kubernetes safety.</strong> Deletion verifies release and conversation labels and the Pod UID
 first, under a Redis lease sized to the full reconciliation budget, so a slow reconcile
 cannot be overtaken and an unrelated Pod is never deleted.</li>

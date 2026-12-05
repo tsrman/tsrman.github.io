@@ -77,6 +77,10 @@ npm run build
 <p><code>next lint</code> is not the lint entry point. Business/admin Keycloak audiences are
 separate. Runtime configuration/source URL behavior, complete chat history and
 permanent-denial/reconnect behavior are covered by relevant tests.</p>
+<p>Playwright specs under <code>business-ui/e2e</code> without the <code>.real</code> suffix, such as
+<code>history.spec.ts</code> and <code>folders.spec.ts</code>, run against a started stack with
+<code>npx playwright test e2e/folders.spec.ts</code>; they use the real backend and stub only the
+model's answer in the browser. CI does not run them.</p>
 <h2 id="harness-and-documentation">Harness and documentation</h2>
 <p>From the repository root, after installing backend and scripts dependencies:</p>
 <pre><code class="language-bash">uv run --project business-backend pytest scripts/tests -q

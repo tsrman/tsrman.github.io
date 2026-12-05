@@ -98,8 +98,8 @@ restore yourself before you need it.</p>
 </tr>
 </tbody>
 </table></div>
-<p><code>docker compose down</code> keeps the volumes. <code>docker compose down -v</code> deletes them; it is
-never a repair step.</p>
+<p><code>./stop.sh</code> (see <a href="../guides/operations.html#stopping">stopping</a>) keeps the volumes.
+<code>./stop.sh -v</code> deletes them; it is never a repair step.</p>
 <h2 id="backing-up">Backing up</h2>
 <p>Take the database first and the objects second. A row can then never point at an
 object the copy lacks; the reverse (an object nobody references) is harmless. Do not
