@@ -89,6 +89,11 @@ docker compose -f docker-compose.yml -f docker-compose.e2e.yml build backend bac
 docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --no-build backend backend-admin frontend admin-ui
 cd business-ui &amp;&amp; npx playwright test e2e/sharing.spec.ts
 </code></pre>
+<p><code>e2e/sharing-participants.spec.ts</code> needs the same stack, started with
+<code>TEST_GATEWAY_BARRIER_SECONDS=20</code> so that a message carrying <code>MULTI_AGENT_BARRIER:&lt;key&gt;</code> stays
+unanswered long enough; it covers a message refused while another is answered, access withdrawn
+during a participant's own turn, and an agent that a member may not use. It also creates and
+deletes a knowledge base and an agent through the Admin API.</p>
 <p>It uses the development realm's <code>user</code>, <code>user2</code> and <code>admin</code>. A newly created organization has
 <code>conversations.share</code>; on an installation that existed before the capability, grant it first
 (Admin app, or <code>provision_org</code> preview and apply). Remove the overlay's gateway afterwards.</p>

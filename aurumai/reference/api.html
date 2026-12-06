@@ -115,7 +115,7 @@ browser tokens, and are not a client API.</li>
 </tr>
 <tr>
 <td><code>POST /v1/chat/stream</code></td>
-<td>Send a message and stream the answer (SSE); <code>agent: &quot;hermes&quot;</code> selects Hermes Agent; <code>agentDefinitionId</code> runs the turn on an administrator's agent (its model, instructions, skills and knowledge bases; only one of <code>agent</code>, <code>agentDefinitionId</code> and <code>workflowId</code> may be given). A missing, archived or ungranted agent is 404, one whose dependencies the user cannot use is 403. A Hermes-kind agent runs a Hermes turn (files allowed, images refused) on the organization's Hermes model with the agent's instructions; the conversation's workspace belongs to the first Hermes agent that ran in it, another one is 409</td>
+<td>Send a message and stream the answer (SSE); a <a href="#sharing">participant</a> sends with the conversation's own model and agent only, so <code>workflowId</code>, <code>agent</code>, another <code>agentDefinitionId</code>, another model, images and files are 403; <code>agent: &quot;hermes&quot;</code> selects Hermes Agent; <code>agentDefinitionId</code> runs the turn on an administrator's agent (its model, instructions, skills and knowledge bases; only one of <code>agent</code>, <code>agentDefinitionId</code> and <code>workflowId</code> may be given). A missing, archived or ungranted agent is 404, one whose dependencies the user cannot use is 403. A Hermes-kind agent runs a Hermes turn (files allowed, images refused) on the organization's Hermes model with the agent's instructions; the conversation's workspace belongs to the first Hermes agent that ran in it, another one is 409</td>
 <td><code>chat.send</code></td>
 </tr>
 <tr>
@@ -126,7 +126,7 @@ browser tokens, and are not a client API.</li>
 <tr>
 <td><code>POST /v1/chat/{id}/cancel</code></td>
 <td>Cancel the answer in progress</td>
-<td>owner</td>
+<td>owner (any turn), <a href="#sharing">participant</a> (their own)</td>
 </tr>
 <tr>
 <td><code>GET /v1/conversations</code>, <code>POST /v1/conversations</code></td>
@@ -165,13 +165,13 @@ browser tokens, and are not a client API.</li>
 </tr>
 <tr>
 <td><code>GET /v1/conversations/{id}/turns/active</code>, <code>.../turns/{turn}</code>, <code>.../turns/{turn}/events</code></td>
-<td>Reload and resume a turn</td>
-<td>owner or viewer</td>
+<td>Reload and resume a turn; the snapshot names its sender as <code>actor</code> (<code>id</code>, <code>name</code>; the owner for a turn they sent)</td>
+<td>anyone who can read the conversation</td>
 </tr>
 <tr>
 <td><code>GET /v1/conversations/{id}/turns/{turn}/sources</code></td>
 <td>Web sources cited in a turn</td>
-<td>owner or viewer</td>
+<td>anyone who can read the conversation</td>
 </tr>
 <tr>
 <td><code>POST /v1/conversations/{id}/executions</code></td>
@@ -186,11 +186,15 @@ browser tokens, and are not a client API.</li>
 </tbody>
 </table></div>
 <h3 id="sharing">Sharing</h3>
-<p>A <strong>viewer</strong> is someone a conversation is shared with, directly or through a group, who has
-<code>chat.send</code>. Viewers read it with a browser token only: a runner or sandbox session token
-never reads through a share. They may read the conversation and its messages, image and
-file content, turns, sources and questions; every other route stays the owner's. A viewer
-gets no system prompt, token counts, costs, folder or agent binding.</p>
+<p>Someone a conversation is shared with, directly or through a group, who has <code>chat.send</code>, is
+a <strong>viewer</strong> or a <strong>participant</strong>. Both read it with a browser token: a runner or sandbox
+session token never reads through a share. They may read the conversation and its messages,
+image and file content, turns, sources and questions; they get no system prompt, token
+counts, costs, folder or agent binding. A <strong>participant</strong> may also send turns with
+<code>POST /v1/chat/stream</code>, and cancel and answer the questions of their own turns; the turn
+runs as them and is billed to them. Rename, delete, settings, uploads, workflows, previews,
+sharing and Hermes Agent conversations stay the owner's. A person or group has one role
+in a conversation, and one active turn runs at a time (a second is 409).</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -202,8 +206,8 @@ gets no system prompt, token counts, costs, folder or agent binding.</p>
 <tbody>
 <tr>
 <td><code>GET /v1/conversations/{id}/shares</code>, <code>PUT</code>, <code>DELETE .../shares/{shareId}</code></td>
-<td>List; replace the whole set with <code>{userIds, groupIds}</code> (at most 50); remove one</td>
-<td>owner; adding recipients needs <code>conversations.share</code></td>
+<td>List (each share has <code>role</code>); replace the whole set with <code>{userIds, groupIds}</code> for viewers and <code>{participantUserIds, participantGroupIds}</code> for participants (at most 50 in all); remove one</td>
+<td>owner; adding recipients or raising a role needs <code>conversations.share</code></td>
 </tr>
 <tr>
 <td><code>GET /v1/share-recipients?search=</code></td>
@@ -222,10 +226,10 @@ gets no system prompt, token counts, costs, folder or agent binding.</p>
 </tr>
 </tbody>
 </table></div>
-<p><code>GET /v1/conversations/{id}</code> adds <code>access</code> (<code>owner</code> or <code>viewer</code>), <code>owner</code> and, per user
+<p><code>GET /v1/conversations/{id}</code> adds <code>access</code> (<code>owner</code>, <code>viewer</code> or <code>participant</code>), <code>owner</code> and, per user
 message, <code>author</code>; conversation responses carry <code>shared</code>, true only for the owner of a
 shared conversation. Sharing refusals carry <code>error.code</code>: <code>share_limit</code>,
-<code>share_with_owner</code> and <code>share_search_too_short</code> (422), <code>share_not_allowed</code> (403),
+<code>share_with_owner</code>, <code>share_role_conflict</code>, <code>share_participant_hermes</code> and <code>share_search_too_short</code> (422), <code>share_not_allowed</code> (403),
 <code>share_recipient_not_found</code> and <code>share_not_found</code> (404). Copy refusals:
 <code>copy_too_many_messages</code>, <code>copy_too_many_files</code> and <code>copy_too_large</code> (422; 2,000
 messages, 20 files, 200 MB), <code>copy_model_unavailable</code> (409), <code>copy_source_unavailable</code>
@@ -384,7 +388,7 @@ messages, 20 files, 200 MB), <code>copy_model_unavailable</code> (409), <code>co
 </tr>
 <tr>
 <td><code>POST /v1/conversations/{id}/turns/{turn}/cancel</code></td>
-<td>Cancel a turn waiting on a question</td>
+<td>Cancel a turn waiting on a question (the turn's sender, or the owner)</td>
 </tr>
 </tbody>
 </table></div>

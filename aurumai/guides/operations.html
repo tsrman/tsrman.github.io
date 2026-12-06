@@ -112,7 +112,8 @@ across upgrades so running workflows replay. An existing Keycloak database keeps
 clients and mappers: apply realm changes through a reviewed upgrade, never by deleting
 volumes.</p>
 <p>Archive format versions are forward-only for jobs already started; an older job refuses
-content its version cannot carry.</p>
+content its version cannot carry. A release also cannot restore an archive written in a
+newer format: format 5 (who sent each turn) needs the release that introduced it or later.</p>
 <h3 id="object-storage-the-minio-community-fork">Object storage: the MinIO community fork</h3>
 <p>MinIO ended community image distribution, so the Compose stack runs
 <a href="https://github.com/pgsty/silo">SILO</a>, the maintained community fork (<code>pgsty/silo</code>, pinned by

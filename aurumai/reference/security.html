@@ -68,10 +68,21 @@ the next request, including turns already running.</li>
 <li>Resources are owned: conversations, files and previews are served only to their
 owner, and downloads are always attachments. The one exception is a conversation its
 owner shares: named users and groups of the same organization may <strong>read</strong> it, its
-images and files, with a browser token. A share never allows writing, never opens a
-preview and grants nothing on the resources the answers were drawn from. It is resolved
+images and files, with a browser token. A share has a role: a <em>viewer</em> only reads; a
+<em>participant</em> also sends turns and stops or answers their own. Neither changes the
+conversation's settings, uploads, renames, deletes or shares it, nor opens a preview, and
+a share grants nothing on the resources the answers were drawn from. A Hermes Agent
+conversation is never shared with participants. A participant's turn runs on their own
+runner and token, so it is billed to them and recorded as theirs; a runner activity of
+one person's turn is refused on another person's runner. It is resolved
 on every request, creation and revocation are audited, and an administrator can list and
 revoke shares without reading titles or content.</li>
+<li>While anyone but its owner can read a conversation, an agent, skill, knowledge base or
+workflow is usable there only if the owner and every recipient may read it, groups taken
+as they are at that request; administrators pass for resources of their organization.
+Models and capabilities follow the sender alone. The limit covers browser turns, runner
+and sandbox tokens and workflow steps.</li>
+<li>A runner token acts for one user. A runner is replaced when another user's turn needs it.</li>
 </ul>
 <h2 id="tenant-isolation">Tenant isolation</h2>
 <ul>

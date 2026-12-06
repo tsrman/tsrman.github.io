@@ -260,25 +260,42 @@ Conversations are private to you unless you <a href="#sharing-a-conversation">sh
 administrator may archive old conversations under the organization's
 retention policy.</p>
 <h2 id="sharing-a-conversation">Sharing a conversation</h2>
-<p>You can let colleagues read a conversation. This needs the <strong>Share conversations</strong>
-permission; ask your administrator if you do not see <strong>Share</strong>.</p>
+<p>You can let colleagues read a conversation, or take part in it. This needs the <strong>Share
+conversations</strong> permission; ask your administrator if you do not see <strong>Share</strong>.</p>
 <ul>
 <li>Choose <strong>Share</strong> in the conversation's menu and find people or groups of your
 organization by name or e-mail. A conversation can be shared with up to 50 of them.</li>
-<li>They see <strong>everything in the conversation</strong>: later messages too, and results obtained
-with your permissions, such as answers drawn from a knowledge base they cannot open.
-Sharing gives them no access to that knowledge base, your skills or your models.</li>
-<li>They can read and copy, not write, answer questions or open an app preview. Your system
-prompt, token counts, costs and folders are not shown to them.</li>
+<li>They see <strong>everything in the conversation</strong>: later messages too, and what was obtained
+with your permissions before you shared it, such as answers drawn from a knowledge base
+they cannot open. Sharing gives them no access to that knowledge base, your skills or
+your models.</li>
+<li>While a conversation is shared, new turns in it use only the agents, skills, knowledge
+bases and workflows that <strong>everyone who can read it</strong> can use too, you included. An agent
+that relies on something a reader cannot open is refused: ask your administrator to grant
+it, or stop sharing, or continue in a conversation of your own. Files attached to the
+conversation and your choice of model are not affected.</li>
+<li>Each person or group is a <strong>viewer</strong> or a <strong>participant</strong>, which you set beside their
+name. A viewer can read and copy, not write, answer questions or open an app preview. A
+<strong>participant</strong> can also send messages: each is answered on the model and agent you chose
+for the conversation, using the participant's own access, and counts against their quota.
+They answer the questions of their own messages only, and can stop their own answer; you
+can stop any. They cannot change the conversation's settings, attach files, run workflows
+or rename and delete it, and a Hermes Agent conversation can be shared for reading only.
+One answer is written at a time; a message sent meanwhile is refused until it ends. Your
+system prompt, token counts, costs and folders are not shown to anyone.</li>
 <li>A shared conversation is marked in your lists. To end access, open <strong>Share</strong> again and
 remove the person or group. Copies they have already made stay theirs.</li>
 <li>Your administrator can see who you share with and end it, without seeing the title or
 the content.</li>
 </ul>
 <h3 id="conversations-shared-with-you">Conversations shared with you</h3>
-<p><strong>History → Shared with me</strong> lists them. Opening one shows it read-only, with the name of
-its owner and of whoever wrote each message. New messages appear within a few seconds
-while the page is open.</p>
+<p><strong>History → Shared with me</strong> lists them. Opening one shows it with the name of its owner and
+of whoever wrote each message. New messages appear within a few seconds while the page is
+open, and while an answer is being written you see whose message it is.</p>
+<p>As a viewer the conversation is read-only. As a participant you also get a box to write in
+below it. If it cannot answer you, you are told why: another message is being answered, or
+the conversation uses a model, agent or skill that you or another reader may not use, or your
+access has ended. The owner sees the same, and a message you send appears in their chat.</p>
 <p><strong>Continue in my copy</strong> makes a conversation of your own with the same messages, images
 and files, which you continue under your own permissions and quota. Nothing you do there
 reaches the original. A copy does not take over the system prompt, agent, knowledge
