@@ -52,7 +52,7 @@ in <a href="operations.html">Operations</a>.</p>
 that has the <code>org_admin</code> role in Keycloak. People without it cannot enter. The sidebar
 has three groups:</p>
 <ul>
-<li><strong>People</strong>: Users, Groups, Shared conversations</li>
+<li><strong>People</strong>: Users, Groups, Shared conversations, Team spaces</li>
 <li><strong>Workspace</strong>: Agents, Skills and tools, Workflows, Knowledge bases, Models</li>
 <li><strong>Monitoring</strong>: Analytics</li>
 </ul>
@@ -97,6 +97,10 @@ and people you add to a group by hand (see <a href="#groups-and-default-permissi
 <tr>
 <td><code>conversations.share</code></td>
 <td>Let other users and groups read one's own conversations (given to new organizations; grant it to existing ones)</td>
+</tr>
+<tr>
+<td><code>spaces.create</code></td>
+<td>Create <a href="#team-spaces">team spaces</a> (given to new organizations; grant it to existing ones, or run <code>provision_org --apply</code>)</td>
 </tr>
 <tr>
 <td><code>web.access</code></td>
@@ -165,6 +169,30 @@ those messages without their author.</p>
 <p>Sharing is limited to people and groups of one organization. Taking the <strong>Share
 conversations</strong> permission away stops new sharing but leaves existing shares: revoke them
 here. A recipient also needs <strong>Send chat messages</strong>.</p>
+<h2 id="team-spaces">Team spaces</h2>
+<p><img src="../assets/screenshots/admin-spaces.png" alt="The Team spaces page" /></p>
+<p><strong>People → Team spaces</strong> lists every space of the organization: its name, who created it,
+the number of members and of conversations, and the date. Titles and content of
+conversations are never shown, and the administrator role is not a way to read them.</p>
+<ul>
+<li><strong>Members</strong> shows the people and groups of a space. <strong>Remove</strong> takes one out; the last
+manager cannot be removed. <strong>Make manager</strong> names a person as manager, adding them if
+they are not a member: use it when a space has lost its manager (the person who ran it
+left, or was removed). A space without a manager is marked.</li>
+<li><strong>Delete</strong> removes the space and its member list. Its conversations stay with their
+owners, who simply stop sharing them through it.</li>
+<li>Every change is audited as <code>space.members</code> or <code>space.delete</code>, with the space's id and the
+members' ids but no conversation data.</li>
+<li>Anyone who may use the chat can be a member; creating a space needs <strong>Create team spaces</strong>
+(<code>spaces.create</code>), which new organizations receive, existing ones do not until you grant it.
+Taking the permission away stops new spaces, not existing ones.</li>
+<li>Members read every conversation put in the space, and a turn there uses only what the
+owner <strong>and every member</strong> may use, groups taken as they are at that request. Adding a
+member to a space can therefore make an agent unusable there until the resource is granted
+to them too. An administrator passes for resources of the organization.</li>
+<li>A space's membership comes from people and groups of the organization; removing a user
+or deleting a group removes them from its spaces.</li>
+</ul>
 <h2 id="models">Models</h2>
 <p><img src="../assets/screenshots/admin-models.png" alt="Models page: defaults and image settings" /></p>
 <p><strong>Models</strong> lists what the gateway publishes. The status bar says whether the gateway

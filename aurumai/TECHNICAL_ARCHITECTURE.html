@@ -658,6 +658,10 @@ archived and later restored.</p>
 rule: membership references the registry rather than being a column of <code>conversations</code>, so
 it survives archive purge and the archive format does not change. Both tables are under
 forced RLS, and their composite foreign keys include the owner.</p>
+<p>Team spaces (<code>spaces</code>, <code>space_members</code>, <code>space_conversations</code>) follow it too: a conversation's
+space is keyed to the registry, so an archive purge and restore leave it in its space, and the
+three tables are under forced RLS with composite organization keys. A member is one user or
+one group per row, and a group is never a manager.</p>
 <p>Two rules follow for anyone writing queries against these tables:</p>
 <ul>
 <li>A <code>messages</code> query must bound <code>created_at</code>; the history read uses the conversation's

@@ -94,6 +94,16 @@ cd business-ui &amp;&amp; npx playwright test e2e/sharing.spec.ts
 unanswered long enough; it covers a message refused while another is answered, access withdrawn
 during a participant's own turn, and an agent that a member may not use. It also creates and
 deletes a knowledge base and an agent through the Admin API.</p>
+<p><code>e2e/spaces.spec.ts</code> needs the same stack, with <code>E2E_POSTGRES_CONTAINER</code> naming the database
+container (and <code>E2E_POSTGRES_USER</code> and <code>E2E_POSTGRES_DB</code> if they are not <code>postgres</code> and
+<code>aurum_ai</code>). <code>user</code> manages a space, <code>user2</code> is in it through a group as a participant and
+<code>admin</code> is a viewer. It covers creating a space and naming its members, putting a conversation
+in with the disclosure, a participant writing, a viewer refused, a member who leaves the group
+losing the space between two requests, a conversation taken out, an agent refused by the
+permission rule, an administrator naming a manager for a space whose manager is gone (that
+step deletes the manager's row in the database; without <code>E2E_POSTGRES_CONTAINER</code> it is
+skipped) and deleting the space. It grants <code>spaces.create</code> and <code>conversations.share</code> to the
+organization if it lacks them.</p>
 <p>It uses the development realm's <code>user</code>, <code>user2</code> and <code>admin</code>. A newly created organization has
 <code>conversations.share</code>; on an installation that existed before the capability, grant it first
 (Admin app, or <code>provision_org</code> preview and apply). Remove the overlay's gateway afterwards.</p>

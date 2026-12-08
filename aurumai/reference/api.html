@@ -234,6 +234,71 @@ shared conversation. Sharing refusals carry <code>error.code</code>: <code>share
 <code>copy_too_many_messages</code>, <code>copy_too_many_files</code> and <code>copy_too_large</code> (422; 2,000
 messages, 20 files, 200 MB), <code>copy_model_unavailable</code> (409), <code>copy_source_unavailable</code>
 (404), <code>copy_storage_failed</code> (502).</p>
+<h3 id="team-spaces">Team spaces</h3>
+<p>A space adds one more way to be named in a conversation: a member, directly or through a
+group, is a <strong>participant</strong> of the space's conversations if they are a manager or
+participant of the space, a <strong>viewer</strong> if they are a viewer; the strongest of the owner, the
+shares and the spaces counts. Everyone needs <code>chat.send</code> to read. A manager looks after the
+space only; they are not the owner of its conversations. A space is invisible to people who
+are not in it (404).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method and path</th>
+<th>Purpose</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/spaces</code></td>
+<td>Create <code>{name}</code> (1-100 characters); the creator is its manager</td>
+<td><code>spaces.create</code></td>
+</tr>
+<tr>
+<td><code>GET /v1/spaces</code>, <code>GET /v1/spaces/{id}</code></td>
+<td>Your spaces with <code>role</code>, <code>memberCount</code> and <code>conversationCount</code></td>
+<td><code>chat.send</code>, member</td>
+</tr>
+<tr>
+<td><code>PATCH /v1/spaces/{id}</code>, <code>DELETE</code></td>
+<td>Rename; delete (the conversations stay)</td>
+<td>manager</td>
+</tr>
+<tr>
+<td><code>GET /v1/spaces/{id}/members</code></td>
+<td>Members, each person or group with a <code>role</code></td>
+<td>member</td>
+</tr>
+<tr>
+<td><code>PUT /v1/spaces/{id}/members</code></td>
+<td>Replace the whole set with <code>{managerUserIds, participantUserIds, participantGroupIds, viewerUserIds, viewerGroupIds}</code> (at most 200)</td>
+<td>manager</td>
+</tr>
+<tr>
+<td><code>DELETE /v1/spaces/{id}/members/{memberId}</code></td>
+<td>Remove one; a member may remove themselves</td>
+<td>manager, or the member</td>
+</tr>
+<tr>
+<td><code>GET /v1/spaces/{id}/conversations</code></td>
+<td>The space's conversations by latest activity, with <code>owner</code>, <code>access</code>, <code>shared</code>; <code>limit</code>, <code>cursor</code></td>
+<td>member</td>
+</tr>
+<tr>
+<td><code>PUT /v1/conversations/{id}/space</code> with <code>{spaceId}</code>, <code>DELETE</code></td>
+<td>Put the conversation in a space, or take it out</td>
+<td>owner, who is a manager or participant of the space and has <code>conversations.share</code>; taking out: also a manager</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GET /v1/share-recipients</code> is open to <code>conversations.share</code> or <code>spaces.create</code>. Conversation
+responses carry <code>space</code> (<code>{id, name}</code>), shown to the owner and to members of that space only.
+Refusals carry <code>error.code</code>: <code>space_not_found</code> and <code>space_member_not_found</code> (404),
+<code>space_manager_only</code>, <code>space_not_member</code> and <code>space_conversation_not_allowed</code> (403),
+<code>conversation_in_space</code> (409), <code>space_last_manager</code>, <code>space_member_limit</code> and
+<code>space_role_conflict</code> (422). Changes are audited as <code>space.create</code>, <code>space.rename</code>,
+<code>space.delete</code>, <code>space.members</code> and, on a conversation, <code>space.add</code> and <code>space.remove</code>.</p>
 <h3 id="attachments-images-and-files">Attachments, images and files</h3>
 <div class="tw"><table>
 <thead>
@@ -472,6 +537,14 @@ messages, 20 files, 200 MB), <code>copy_model_unavailable</code> (409), <code>co
 <tr>
 <td><code>GET /v1/admin/conversation-shares</code>, <code>DELETE .../{shareId}</code></td>
 <td>Who shares with whom, without titles or content; revoke</td>
+</tr>
+<tr>
+<td><code>GET /v1/admin/spaces</code>, <code>DELETE .../{id}</code></td>
+<td>Spaces with creator, member, manager and conversation counts, never titles or content; delete one</td>
+</tr>
+<tr>
+<td><code>GET /v1/admin/spaces/{id}/members</code>, <code>DELETE .../members/{memberId}</code>, <code>POST .../managers</code> with <code>{userId}</code></td>
+<td>Members; remove one (not the last manager); name a manager, adding the person if needed</td>
 </tr>
 <tr>
 <td><code>GET /v1/admin/models</code>, <code>PUT /v1/admin/settings/models</code></td>
