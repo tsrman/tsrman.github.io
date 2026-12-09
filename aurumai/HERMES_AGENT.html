@@ -840,6 +840,31 @@ kind leaves the worker (<code>hermes.terminal</code>, <code>hermes.files</code>,
 Hermes sent it, its arguments, previews, reasoning or output; at most 50
 cards a turn. The answer persists with the cards of the attempt that
 finished, so a reload shows them;</li>
+<li>the public channel is unchanged, and its privacy still holds: nothing of a
+call's arguments or output reaches it, the saved message or Temporal's
+history. The sender of the turn can still open a card (call details). When a call
+ends, tool-worker cleans (credentials, the platform's runner token by value)
+and cuts what Hermes reported of it: the <code>preview</code> of <code>tool.started</code> (a short summary of
+the arguments, such as a command and <code>+ 1 command</code>, not redacted by Hermes) and the
+error flag of <code>tool.completed</code>. Hermes 0.22.5 reports no output and no duration on the
+API run path that the platform uses (<code>api_server_runs.py</code>, where <code>_tool_complete</code> passes
+neither; the output preview of the other path is not reached), which a run against the
+real sandbox showed, so a card says that Hermes did not report what the call returned.
+Where an event does carry a <code>preview</code> or a positive <code>duration</code> they are kept. It writes it
+over HTTP to <code>PUT /v1/internal/hermes/turns/{turn}/tool-details/{call}</code>, under the
+runner's token and for the conversation's active turn. The backend cleans again, keeps
+at most 2 KB of arguments and 4 KB of output per call and 50 calls per turn in
+<code>turn_tool_details</code> (forced row security, a row per turn and call, removed with its
+turn or its sender, not part of the archive format), and answers only the turn's
+recorded sender through <code>GET /v1/conversations/{id}/turns/{turn}/tool-details[/{call}]</code>.
+A write is best effort and a card with nothing kept does not open. The runner token
+lives 30 minutes and a run longer, so while a run lasts the session workflow takes
+a fresh token from the runner every 15 minutes (<code>token_refresh_seconds</code> of the
+turn, behind the marker <code>hermes-details-token-refresh-v1</code>) and answers the query
+<code>hermes_details_token</code> with it; when the backend refuses the token with 401, the run
+activity asks the workflow for the current one and sends the write again once. A
+runner that is gone leaves the old token, and the later writes are lost. A new
+attempt of a turn clears what the last one wrote;</li>
 <li>no live answer deltas: the answer arrives with <code>message-end</code>. A delta
 stream could not be deduplicated after a reattach;</li>
 <li>keepalives every 30 s, from preparing the sandbox (a restore takes
