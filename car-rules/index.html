@@ -71,11 +71,11 @@
 
 <!-- ================= DOWNLOAD (shared) ================= -->
 <div class="download">
-  <strong>Скачать / Download / دانلود — Car Rules Voice v1.59</strong>
+  <strong>Скачать / Download / دانلود — Car Rules Voice v1.60</strong>
   <ul>
-    <li>🇷🇺 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.59/CarRulesVoice-1.59-ru-release.apk">CarRulesVoice-1.59-ru-release.apk</a> — русский голос / Russian voice</li>
-    <li>🇬🇧 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.59/CarRulesVoice-1.59-en-release.apk">CarRulesVoice-1.59-en-release.apk</a> — English voice</li>
-    <li>🇮🇷 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.59/CarRulesVoice-1.59-fa-release.apk">CarRulesVoice-1.59-fa-release.apk</a> — فارسی / Persian voice</li>
+    <li>🇷🇺 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.60/CarRulesVoice-1.60-ru-release.apk">CarRulesVoice-1.60-ru-release.apk</a> — русский голос / Russian voice</li>
+    <li>🇬🇧 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.60/CarRulesVoice-1.60-en-release.apk">CarRulesVoice-1.60-en-release.apk</a> — English voice</li>
+    <li>🇮🇷 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.60/CarRulesVoice-1.60-fa-release.apk">CarRulesVoice-1.60-fa-release.apk</a> — فارسی / Persian voice</li>
   </ul>
   <small>Выберите APK того языка, на котором будете произносить голосовые команды. · Choose the APK matching the language you will speak voice commands in. · APK را متناسب با زبانی که فرمان صوتی می‌گویید انتخاب کنید. · Android 10+ (Seres M5).</small>
   <p style="margin:.9rem 0 .2rem;"><strong>Car Rules v0.71</strong> — версия без голоса (лёгкая, только правила) / no-voice edition (lightweight, rules only) / نسخهٔ بدون صدا (سبک، فقط قوانین):<br>
@@ -344,12 +344,13 @@ SHA-256 <code>22d9cb8f383beeed496f2acd642e5e23278fa214c512dde848b6501e47c9ab45</
 <tr><td>Личный режим вождения</td><td>три поля: Разгон (Плавно / Стандартно / Быстро / Гипер), Рекуперация (Стандартная / Быстро), Руль (Комфорт / Спорт) — как в настройках автомобиля; включает режим «Личный»</td></tr>
 <tr><td>Режим гибрида (приоритет электро/бензин)</td><td>2 = Сначала электро, 3 = Авто, 4 = Сначала бензин</td></tr>
 <tr><td>Дворники: сервисный режим (замена щёток)</td><td>поднимает щётки (вернуть можно только вручную рычагом стеклоочистителя)</td></tr>
-<tr><td>Зеркала: сложить / разложить</td><td>Сложить / Разложить</td></tr>
+<tr><td>Зеркала: сложить / разложить</td><td>Сложить / Разложить / Переключить (читает текущий статус и меняет на противоположный)</td></tr>
 <tr><td>Багажник: открыть / закрыть</td><td>Открыть / Закрыть (только когда передача P)</td></tr>
 <tr><td>Окна: установить положение</td><td>число 0–100, % (0 = закрыть все, 100 = открыть все)</td></tr>
 <tr><td>Окно: переднее левое / переднее правое / заднее левое / заднее правое</td><td>число 0–100, % (0 = закрыто, 100 = полностью открыто)</td></tr>
 <tr><td>Запустить приложение</td><td>выбор из установленных</td></tr>
 <tr><td>Перекинуть приложение: приборка / центральный экран</td><td>выбор из установленных (переключается при каждом срабатывании; автоматически перезапускает штатную клавиатуру KikaIME через ADB, чтобы не ломался ввод)</td></tr>
+<tr><td>Запустить правило</td><td>выбор сохранённого правила; режим «Условно» (с проверкой условий целевого правила) или «Безусловно» (сразу выполнить действия). У каждого правила также есть необязательная ветка «Иначе», которая запускает выбранное правило, если условия не выполнены (цепочки <code>if / else if / else</code>, глубина вызовов до 5, защита от циклов)</td></tr>
 <tr><td>Управление Яндекс Музыкой</td><td>Играть, Пауза, Играть/Пауза, Следующий, Предыдущий</td></tr>
 <tr><td>Управление штатным медиаплеером</td><td>Bluetooth-аудио / USB-аудио × Играть, Пауза, Продолжить, Следующий, Предыдущий</td></tr>
 <tr><td>Громкость</td><td>число 0–100, %</td></tr>
@@ -371,6 +372,7 @@ SHA-256 <code>22d9cb8f383beeed496f2acd642e5e23278fa214c512dde848b6501e47c9ab45</
 
 <h2>История изменений</h2>
 <ul>
+<li><strong>v1.60</strong> — в действии «Зеркала: сложить / разложить» появился вариант «Переключить» (читает текущий статус и складывает или раскладывает зеркала); новое действие «Запустить правило» (в режиме «Условно» с проверкой условий целевого правила или «Безусловно»); необязательная ветка «Иначе (если условия не выполнены) → запустить правило» для цепочек <code>if / else</code> и <code>if / else if / else</code> (максимальная глубина вызовов — 5, с защитой от циклов).</li>
 <li><strong>v1.59</strong> — обход бага штатной клавиатуры KikaIME после переноса приложения на приборную панель и возврата обратно: при переносе и возврате программа автоматически перезапускает процесс клавиатуры через собственный ADB (если ADB выключен — временно включает его через DoIP и возвращает обратно), чтобы ввод текста не переставал работать; для сторонних клавиатур перезапуск пропускается.</li>
 <li><strong>v1.58</strong> — новый параметр «Обороты ДВС» (об/мин): отображается в карточке «Состояние автомобиля» на главном экране и доступен как числовой триггер и условие в правилах.</li>
 <li><strong>v1.57</strong> — импорт видит бэкапы, сделанные до переустановки программы: кнопка «Все файлы в папке…» в окне импорта читает всю папку через собственный ADB; экспорт можно также открыть из файлового менеджера через «Открыть с помощью» / «Поделиться» → Car Rules Voice.</li>
@@ -640,12 +642,13 @@ restarting the timer; once the timer applies, the next genuine trigger fires nor
 <tr><td>Personal drive mode</td><td>three fields: Acceleration (Smooth / Standard / Fast / Hyper), Regeneration (Standard / Fast), Steering (Comfort / Sport) — as in the car's own settings; switches to the "Personal" mode</td></tr>
 <tr><td>Vehicle mode (EV/fuel priority)</td><td>2 = EV-first, 3 = Auto, 4 = Fuel-first</td></tr>
 <tr><td>Wipers: service mode (blade replacement)</td><td>raises the blades (can only be exited by hand)</td></tr>
-<tr><td>Mirrors: fold / unfold</td><td>Fold / Unfold</td></tr>
+<tr><td>Mirrors: fold / unfold</td><td>Fold / Unfold / Toggle (reads the current state and flips it)</td></tr>
 <tr><td>Trunk: open / close</td><td>Open / Close (only in gear P)</td></tr>
 <tr><td>Windows: set position</td><td>number 0–100, % (0 = close all, 100 = open all)</td></tr>
 <tr><td>Window: front left / front right / rear left / rear right</td><td>number 0–100, % (0 = closed, 100 = fully open)</td></tr>
 <tr><td>Launch app</td><td>pick an installed app</td></tr>
 <tr><td>Toggle app: cluster / center display</td><td>pick an installed app (toggles display each time it fires; automatically restarts the stock KikaIME keyboard via ADB so typing keeps working)</td></tr>
+<tr><td>Run another rule</td><td>pick a saved rule; mode “Conditional” (checks the target rule’s conditions) or “Unconditional” (runs its actions right away). Every rule also has an optional “Else” branch that runs a chosen rule when conditions are not met (<code>if / else if / else</code> chains, max depth 5 with cycle protection)</td></tr>
 <tr><td>Yandex Music control</td><td>Play, Pause, Play/Pause, Next, Previous</td></tr>
 <tr><td>Standard media player control</td><td>Bluetooth audio / USB audio × Play, Pause, Resume, Next, Previous</td></tr>
 <tr><td>Volume</td><td>number 0–100, %</td></tr>
@@ -667,6 +670,7 @@ trigger fires after a 0.4 s delay (waiting for a second press). So “1 click = 
 
 <h2>Changelog</h2>
 <ul>
+<li><strong>v1.60</strong> — “Mirrors: fold / unfold” now has a “Toggle” option (reads the current mirror state and flips it); new “Run another rule” action (“Conditional” to evaluate the target rule’s conditions, or “Unconditional”); optional “Else (when conditions are not met) → run rule” branch for <code>if / else</code> and <code>if / else if / else</code> chains (max call depth 5, with cycle protection).</li>
 <li><strong>v1.59</strong> — workaround for the stock KikaIME keyboard bug after moving an app to the instrument cluster and back: on both moves the app automatically restarts KikaIME through its own ADB (temporarily enabling ADB via DoIP and restoring it if it was off) so text input keeps working; skipped if a third-party keyboard is active.</li>
 <li><strong>v1.58</strong> — new “Engine RPM” parameter (rpm): shown live in the “Vehicle state” card on the main screen and available as a numeric trigger and condition in rules.</li>
 <li><strong>v1.57</strong> — import now sees backups made before the app was reinstalled: the “All files in the folder…” button in the import dialog reads the whole folder through the app’s own ADB; an export can also be opened from a file manager via “Open with” / “Share” → Car Rules Voice.</li>
@@ -932,12 +936,13 @@ SHA-256 <code dir="ltr">22d9cb8f383beeed496f2acd642e5e23278fa214c512dde848b6501e
 <tr><td>حالت رانندگی شخصی</td><td>سه فیلد: شتاب (نرم / استاندارد / سریع / هایپر)، بازیافت انرژی (استاندارد / سریع)، فرمان (راحت / اسپرت) — مانند تنظیمات خود خودرو؛ حالت «شخصی» را فعال می‌کند</td></tr>
 <tr><td>حالت خودرو (اولویت برقی/سوخت)</td><td>۲ = اولویت برقی، ۳ = خودکار، ۴ = اولویت سوخت</td></tr>
 <tr><td>برف‌پاک‌کن: حالت سرویس (تعویض تیغه)</td><td>تیغه‌ها را بالا می‌برد (خروج فقط با دست ممکن است)</td></tr>
-<tr><td>آینه‌ها: جمع کردن / باز کردن</td><td>جمع کردن / باز کردن</td></tr>
+<tr><td>آینه‌ها: جمع کردن / باز کردن</td><td>جمع کردن / باز کردن / تعویض (وضعیت فعلی را می‌خواند و برعکس می‌کند)</td></tr>
 <tr><td>صندوق عقب: باز کردن / بستن</td><td>باز کردن / بستن (فقط در دندهٔ P)</td></tr>
 <tr><td>شیشه‌ها: تنظیم موقعیت</td><td>عدد ۰ تا ۱۰۰، ٪ (۰ = بستن همه، ۱۰۰ = باز کردن همه)</td></tr>
 <tr><td>شیشه: جلو چپ / جلو راست / عقب چپ / عقب راست</td><td>عدد ۰ تا ۱۰۰، ٪ (۰ = بسته، ۱۰۰ = کاملاً باز)</td></tr>
 <tr><td>اجرای برنامه</td><td>انتخاب از برنامه‌های نصب‌شده</td></tr>
 <tr><td>جابجایی برنامه: صفحه کلاستر / صفحه مرکزی</td><td>انتخاب از برنامه‌های نصب‌شده (هر بار اجرا جابجا می‌شود؛ صفحه‌کلید پیش‌فرض KikaIME را به‌طور خودکار از طریق ADB راه‌اندازی مجدد می‌کند تا تایپ از کار نیفتد)</td></tr>
+<tr><td>اجرای قانون دیگر</td><td>انتخاب یک قانون ذخیره‌شده؛ حالت «مشروط» (با بررسی شرایط قانون مقصد) یا «بدون شرط» (اجرای مستقیم عملیات). هر قانون همچنین شاخهٔ اختیاری «در غیر این صورت» دارد که در صورت برقرار نبودن شرایط، قانون انتخاب‌شده را اجرا می‌کند (زنجیره‌های <code>if / else if / else</code>، حداکثر عمق ۵ با محافظت در برابر حلقه)</td></tr>
 <tr><td>کنترل یاندکس موزیک</td><td>پخش، توقف، پخش/توقف، قطعه بعدی، قطعه قبلی</td></tr>
 <tr><td>کنترل پخش‌کننده رسانه استاندارد</td><td>صوت بلوتوث / صوت USB × پخش، توقف، ادامه، قطعه بعدی، قطعه قبلی</td></tr>
 <tr><td>صدا</td><td>عدد ۰ تا ۱۰۰، ٪</td></tr>
@@ -959,6 +964,7 @@ SHA-256 <code dir="ltr">22d9cb8f383beeed496f2acd642e5e23278fa214c512dde848b6501e
 
 <h2>تاریخچهٔ تغییرات</h2>
 <ul>
+<li><strong>v1.60</strong> — گزینهٔ «تعویض» به عمل «آینه‌ها: جمع کردن / باز کردن» اضافه شد (وضعیت فعلی آینه‌ها را می‌خواند و برعکس می‌کند)؛ عمل جدید «اجرای قانون دیگر» (در حالت «مشروط» با بررسی شرایط قانون مقصد یا «بدون شرط»)؛ شاخهٔ اختیاری «در غیر این صورت (وقتی شرایط برقرار نیست) → اجرای قانون» برای زنجیره‌های <code>if / else</code> و <code>if / else if / else</code> (حداکثر عمق فراخوانی ۵، با محافظت در برابر حلقه).</li>
 <li><strong>v1.59</strong> — رفع باگ صفحه‌کلید پیش‌فرض KikaIME پس از انتقال برنامه به صفحه کلاستر و بازگشت آن: در هر دو جهت، برنامه به‌طور خودکار فرایند صفحه‌کلید را از طریق ADB خود راه‌اندازی مجدد می‌کند (اگر ADB خاموش باشد، موقتاً با DoIP روشن و سپس دوباره خاموش می‌شود) تا ورود متن از کار نیفتد؛ در صورت استفاده از صفحه‌کلید دیگر، این کار انجام نمی‌شود.</li>
 <li><strong>v1.58</strong> — پارامتر جدید «دور موتور» (دور/دقیقه): به‌صورت زنده در کارت «وضعیت خودرو» در صفحهٔ اصلی نمایش داده می‌شود و به‌عنوان محرک و شرط عددی در قوانین در دسترس است.</li>
 <li><strong>v1.57</strong> — درون‌ریزی اکنون پشتیبان‌های ساخته‌شده پیش از نصب مجدد برنامه را هم می‌بیند: دکمهٔ «همهٔ فایل‌های پوشه…» در پنجرهٔ درون‌ریزی کل پوشه را از طریق ADB خود برنامه می‌خواند؛ خروجی را می‌توان از مدیر فایل هم با «باز کردن با» / «اشتراک‌گذاری» → Car Rules Voice باز کرد.</li>
