@@ -55,7 +55,12 @@ variants. RAG/Docling/PyTorch can require substantial disk/model artifacts.</li>
 <code>hermes-sandbox/requirements.txt</code> and <code>requirements-data.txt</code>, the Node.js
 release the Dockerfile pins and Debian's packages, or the built
 <code>aurum-ai-hermes-sandbox</code> image. npm installs in a sandbox need an npm registry
-mirror among <code>HERMES_EGRESS_PACKAGE_HOSTS</code>.</li>
+mirror among <code>HERMES_EGRESS_PACKAGE_HOSTS</code>. Building the minimal variant
+(<code>hermes-sandbox/Dockerfile.minimal</code>) compiles <code>hsr</code> and the Rust relay: mirror the
+Rust toolchain image it names, the <code>hsr</code> and Hermes source archives, the crates
+of both <code>Cargo.lock</code> files (point Cargo at your mirror with a source replacement
+in the builder), and Debian's packages, or the built
+<code>aurum-ai-hermes-sandbox-minimal</code> image.</li>
 <li>Mirror pinned base/application/infrastructure images and record actual digests.</li>
 <li>Prepare pgvector/pg_partman5.5.0 prerequisites and current migration chains.</li>
 <li>Obtain embedding, parser and (if you enable reranking) reranker model revisions from their actual sources,

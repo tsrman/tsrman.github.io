@@ -93,6 +93,9 @@ overlay and profiles:</p>
 docker compose -f docker-compose.yml -f docker-compose.hermes.yml \
   --profile hermes --profile skills-exec up -d --build
 </code></pre>
+<p>For a sandbox with no Python, Node.js or browser, build <code>hermes-sandbox-minimal</code> instead and
+set <code>HERMES_SANDBOX_IMAGE</code> and <code>HERMES_SANDBOX_PROFILE=minimal</code> (see the
+<a href="https://github.com/tsrman/AurumAI/blob/main/hermes-sandbox/README.md#the-minimal-variant-no-python-nodejs-or-browser">sandbox README</a>).</p>
 </li>
 <li>
 <p>The model gateway must forward <strong>native tool calls</strong>, and the model you give Hermes
