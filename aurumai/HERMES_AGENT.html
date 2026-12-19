@@ -351,6 +351,19 @@ recorded.</li>
 </ul>
 </li>
 </ol>
+<p><strong>Sandbox variants.</strong> Beside the internet mode, the platform chooses which image a session runs:
+<code>standard</code> (Python, Node.js, a browser) or <code>minimal</code> (hsr's embedded Python only, no browser).
+The operator says which have an image (<code>APP_HERMES_SANDBOX_VARIANTS</code>, derived by the compose overlay
+and the chart from <code>HERMES_SANDBOX_MINIMAL_IMAGE</code> and <code>HERMES_SANDBOX_PROFILE</code>; skill-executor needs
+the images). The organization's choice (<code>sandboxVariant</code>, default standard where offered) can be
+lowered by a Hermes agent (<code>hermesSandboxVariant</code>) and never raised. Where more than one is offered the
+standard variant also needs the user's <code>hermes.sandbox.standard</code> capability, and without it the user
+gets the minimal one. Backend decides when a session opens and again at every turn (<code>sandboxVariant</code>
+in the session's answer); tool-worker passes it to skill-executor, which retires a running sandbox
+of another variant with a snapshot (an image is never swapped under a workspace) and creates the
+next from the snapshot. A variant that is not offered, or a user who may have none of the
+offered ones, is refused. Sandboxes record their variant as a label and keep it across an
+executor restart.</p>
 <p>Search and reading pages stay platform tools: <code>web.search</code> and <code>web.read</code> through
 the MCP bridge keep their SSRF policy, deadlines and citations whatever the mode.
 Hermes's own web and browser toolsets stay disabled, since they would need provider

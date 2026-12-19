@@ -469,6 +469,10 @@ with <code>docker compose -f docker-compose.yml -f docker-compose.hermes.yml --p
 <td>60</td>
 </tr>
 <tr>
+<td><code>HERMES_SANDBOX_MINIMAL_IMAGE</code></td>
+<td>empty; names the minimal sandbox image beside the standard one, so administrators can choose per organization, agent and user (backend: <code>APP_HERMES_SANDBOX_VARIANTS</code>, set by the overlay and the chart from this and the profile)</td>
+</tr>
+<tr>
 <td><code>HERMES_SANDBOX_IMAGE</code>, <code>HERMES_SANDBOX_PROFILE</code></td>
 <td><code>aurum-ai-hermes-sandbox:latest</code>, <code>standard</code>; <code>aurum-ai-hermes-sandbox-minimal:latest</code> with <code>minimal</code> runs the image without Python, Node.js or a browser (<code>hermes-sandbox/README.md</code>; the profile is what Hermes is told it holds)</td>
 </tr>

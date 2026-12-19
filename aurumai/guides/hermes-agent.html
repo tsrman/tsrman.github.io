@@ -95,7 +95,9 @@ docker compose -f docker-compose.yml -f docker-compose.hermes.yml \
 </code></pre>
 <p>For a sandbox with no Python, Node.js or browser, build <code>hermes-sandbox-minimal</code> instead and
 set <code>HERMES_SANDBOX_IMAGE</code> and <code>HERMES_SANDBOX_PROFILE=minimal</code> (see the
-<a href="https://github.com/tsrman/AurumAI/blob/main/hermes-sandbox/README.md#the-minimal-variant-no-python-nodejs-or-browser">sandbox README</a>).</p>
+<a href="https://github.com/tsrman/AurumAI/blob/main/hermes-sandbox/README.md#the-minimal-variant-no-python-nodejs-or-browser">sandbox README</a>).
+To offer both and let administrators decide who gets which, build both and name the minimal
+image in <code>HERMES_SANDBOX_MINIMAL_IMAGE</code> (see <a href="#which-sandbox-people-get">Which sandbox people get</a>).</p>
 </li>
 <li>
 <p>The model gateway must forward <strong>native tool calls</strong>, and the model you give Hermes
@@ -137,6 +139,8 @@ Ingress rule. For local trials with Compose set the origin to
 must be one the organization may use.</li>
 <li><em>Internet access</em>: <strong>None</strong>, <strong>Package registries only</strong> or <strong>Public internet</strong>,
 within the deployment's maximum; a mode above the maximum is shown as such and refused.</li>
+<li><em>Sandbox</em> (only where the operator offers both, see below): the standard sandbox where the
+user may have it, or the minimal one for everyone.</li>
 </ul>
 </li>
 <li><strong>Users → Groups.</strong> Grant <code>agents.hermes</code> to the people who should have it. Nobody
@@ -150,6 +154,8 @@ Agent runs on the organization's Hermes model, is chosen in chat like any other 
 <ul>
 <li>A conversation's workspace belongs to the first Hermes Agent that ran in it; choosing
 another Hermes Agent in the same conversation is refused, start a new conversation.</li>
+<li>It follows the organization's sandbox unless the wizard picks the minimal one (never the
+standard one when the organization's is minimal), where two are offered.</li>
 <li>It follows the organization's internet mode unless the wizard lowers it (<strong>None</strong>,
 <strong>Package registries only</strong>); an agent can never raise it above the organization's mode or
 the operator's maximum. <strong>Public internet</strong> still needs the person's web access right.</li>
@@ -214,6 +220,27 @@ others as for any skill. <strong>Decline</strong> rejects it. Read every file: i
 </table></div>
 <p>Limits are settings of the deployment; the names are in the
 <a href="../CONFIGURATION.html#hermes-sandboxes">configuration reference</a>.</p>
+<h3 id="which-sandbox-people-get">Which sandbox people get</h3>
+<p>Where the operator offers both sandboxes (<code>HERMES_SANDBOX_MINIMAL_IMAGE</code> is set, or on Kubernetes
+<code>hermes.sandbox.minimalImage</code>), a session runs in the <strong>standard</strong> sandbox (Python with its data
+libraries, Node.js, a browser) or the <strong>minimal</strong> one (no Python, Node.js or browser; see the
+<a href="https://github.com/tsrman/AurumAI/blob/main/hermes-sandbox/README.md#the-minimal-variant-no-python-nodejs-or-browser">sandbox README</a>):</p>
+<ul>
+<li>The organization chooses in <strong>Models → Hermes Agent → Sandbox</strong>: the standard sandbox where the
+user may have it (the default), or the minimal one for everyone.</li>
+<li>A Hermes Agent may lower that to the minimal one; it can never raise it.</li>
+<li>The standard sandbox also needs the person's <code>hermes.sandbox.standard</code> capability, given on
+upgrade to everyone who holds <code>agents.hermes</code>. People without it get the minimal sandbox.</li>
+<li>It is read live: a withdrawn capability, or a changed choice, takes effect at the person's
+next message. The running sandbox is stopped with a snapshot of its workspace and the next turn
+starts the other variant from it, so files stay (what the standard sandbox installed, such as
+Python packages, is there but unusable in the minimal one). Without workspace snapshots
+(<code>HERMES_SNAPSHOT_ENABLED=false</code>) the old workspace is not kept.</li>
+<li>A variant the operator does not offer is refused, never widened: if the organization chose the
+minimal sandbox and the operator removes that image, Hermes stops for the organization until the
+choice is changed. With one sandbox offered there is nothing to choose and the capability changes
+nothing.</li>
+</ul>
 <h2 id="using-it">Using it</h2>
 <ol>
 <li>

@@ -115,6 +115,10 @@ and people you add to a group by hand (see <a href="#groups-and-default-permissi
 <td>Use Hermes Agent</td>
 </tr>
 <tr>
+<td><code>hermes.sandbox.standard</code></td>
+<td>Use the standard Hermes sandbox (Python, Node.js, a browser). It matters only where the operator also offers the minimal sandbox: people without it get the minimal one. Given on upgrade to everyone who holds <code>agents.hermes</code></td>
+</tr>
+<tr>
 <td><code>admin.users.read</code>, <code>admin.users.write</code></td>
 <td>View and manage users</td>
 </tr>
@@ -232,7 +236,8 @@ selected ones.</li>
 <li><strong>Capabilities.</strong> Three built-in capabilities, each on its own switch: <strong>web search and
 reading pages</strong>, <strong>image generation and editing</strong> and <strong>questions to the user</strong>. All are on
 for a new agent. A Hermes Agent also sets the internet access of its workspace here, which
-can only lower the organization's mode.</li>
+can only lower the organization's mode, and, where the operator offers two sandboxes, its
+sandbox, which can only lower the organization's choice too.</li>
 <li><strong>Review</strong> and create.</li>
 </ol>
 <p>The capability switches only narrow what a chat turn on the agent may use. The platform's

@@ -398,7 +398,7 @@ Refusals carry <code>error.code</code>: <code>space_not_found</code> and <code>s
 <td>organization admin</td>
 </tr>
 <tr>
-<td><code>POST/PATCH /v1/agent-definitions</code> Hermes-kind fields <code>hermesEgressMode</code> (<code>none</code>/<code>packages</code>/<code>public</code>, null follows the organization), <code>useOrgHermesModel</code>, <code>hermesSkillsScope</code> (<code>all</code>/<code>selected</code>); a Hermes agent may also carry <code>skillIds</code> and <code>knowledgeBaseIds</code></td>
+<td><code>POST/PATCH /v1/agent-definitions</code> Hermes-kind fields <code>hermesEgressMode</code> (<code>none</code>/<code>packages</code>/<code>public</code>, null follows the organization), <code>hermesSandboxVariant</code> (<code>standard</code>/<code>minimal</code>, null follows the organization; can only lower it), <code>useOrgHermesModel</code>, <code>hermesSkillsScope</code> (<code>all</code>/<code>selected</code>); a Hermes agent may also carry <code>skillIds</code> and <code>knowledgeBaseIds</code></td>
 <td>Lowers, never raises, the organization's internet mode; refused on an ordinary agent (400 on create, 422 on update)</td>
 <td><code>workspace.agents.create</code> / write grant</td>
 </tr>
@@ -561,7 +561,7 @@ Refusals carry <code>error.code</code>: <code>space_not_found</code> and <code>s
 </tr>
 <tr>
 <td><code>GET/PUT /v1/admin/settings/hermes</code></td>
-<td>Hermes model and egress mode</td>
+<td>Hermes model, egress mode and sandbox variant (<code>sandboxVariant</code>: <code>standard</code>, <code>minimal</code> or null for the default; <code>sandboxVariants</code> lists what the operator offers; a variant that is not offered is 422)</td>
 </tr>
 <tr>
 <td><code>GET /v1/admin/hermes/skill-drafts</code>, <code>GET .../{id}</code>, <code>POST .../{id}/approve</code>, <code>POST .../{id}/reject</code></td>
