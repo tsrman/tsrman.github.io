@@ -48,6 +48,12 @@ when your gateway adds, renames, replaces or removes one. AurumAI does not versi
 models: a model is the <strong>exact id</strong> your gateway publishes. A provider's new revision
 is, to the platform, a different model.</p>
 <h2 id="where-the-catalog-comes-from">Where the catalog comes from</h2>
+<p>An organization's catalog is the models of the installation's gateway (when
+<code>GATEWAY_API_KEY</code> is set) plus those of the providers its administrators added under
+Admin → Models → Providers, minus the models they hid. A provider's models are named
+<code>prefix/model-id</code>; the rest of this page describes the gateway, and a provider behaves
+the same way: its model list is read each time, and an id is the exact string it publishes.
+A provider that does not answer is left out and the others stay.</p>
 <p>The Admin app's <strong>Models</strong> page reads <code>GET &lt;LLM_GATEWAY_URL&gt;/v1/models</code> from the
 gateway, using <code>GATEWAY_API_KEY</code>, each time it is opened. Nothing is copied into a
 local catalog. The status bar shows the gateway's state:</p>

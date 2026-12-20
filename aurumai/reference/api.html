@@ -556,6 +556,14 @@ Refusals carry <code>error.code</code>: <code>space_not_found</code> and <code>s
 <td>Model catalog and defaults</td>
 </tr>
 <tr>
+<td><code>GET/POST /v1/admin/llm-providers</code>, <code>PATCH/DELETE /v1/admin/llm-providers/{id}</code>, <code>POST /v1/admin/llm-providers/{id}/check</code></td>
+<td>Providers of the organization; the API key is write-only</td>
+</tr>
+<tr>
+<td><code>GET /v1/admin/model-settings</code>, <code>PUT /v1/admin/model-settings/{model id}</code></td>
+<td>A model's display name, parameters, system prompt and hidden flag</td>
+</tr>
+<tr>
 <td><code>GET/PUT /v1/admin/settings/images</code></td>
 <td>Image models and vision models</td>
 </tr>

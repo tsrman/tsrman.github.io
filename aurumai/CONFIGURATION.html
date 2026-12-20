@@ -137,6 +137,18 @@ file does not rotate an existing database/MinIO account automatically.</p>
 final <code>/v1</code>. <code>GATEWAY_API_KEY</code> is supplied by the operator. TLS verification is on;
 corporate CA configuration uses the existing gateway CA/verification settings.
 The runner uses the API proxy, not direct provider credentials.</p>
+<p>The gateway is optional: without <code>GATEWAY_API_KEY</code> the platform starts and works, the
+gateway lists no models, and organization administrators add providers in Admin → Models
+(any OpenAI-compatible API; keys are stored encrypted with <code>APP_SECRET_KEY</code>, so rotating
+that secret makes stored provider keys unreadable until they are entered again). A
+gateway that needs no key still needs any non-empty <code>GATEWAY_API_KEY</code>.</p>
+<p>Addresses typed into the GUI are called from the backend, so they are checked at every
+use: <code>https</code> only, no credentials in the URL, every address the host resolves to must be
+public, and redirects are not followed. For a provider on a private network set
+<code>APP_LLM_PROVIDER_ALLOWED_HOSTS</code> to its comma-separated host names (only listed hosts may
+resolve to private addresses); <code>APP_LLM_PROVIDER_ALLOW_HTTP=true</code> also permits plain <code>http</code>.
+A resolver that answers with special-use addresses for public names (a proxy's fake-IP DNS mode answers
+from <code>198.18.0.0/15</code>) is refused the same way; list the provider's host to use it.</p>
 <p>In Admin UI, select a default model under Models. A model marked as requiring
 organization access can be selected for configuration; use the grant editor below
 to give the organization read access, apply the grants, then save the default.
