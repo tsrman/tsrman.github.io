@@ -198,7 +198,7 @@ to them too. An administrator passes for resources of the organization.</li>
 or deleting a group removes them from its spaces.</li>
 </ul>
 <h2 id="models">Models</h2>
-<p><img src="../assets/screenshots/admin-models.png" alt="Models page: defaults and image settings" /></p>
+<p><img src="../assets/screenshots/admin-models.png" alt="Models page: providers and defaults" /></p>
 <p><strong>Models</strong> lists the models of the gateway of this installation (when the operator set
 one) and of the providers you added. The status bar says whether the gateway is
 reachable. When a provider adds, renames or removes a model, follow
@@ -220,7 +220,8 @@ the operator lists its host, see <a href="../CONFIGURATION.html#gateway-and-eval
 people instead of the id; access and agents keep the id), default parameters
 (temperature, top P, max tokens, reasoning effort) and a system prompt added before the
 conversation. A parameter applies when the request does not set it; a temperature set by a
-conversation, an agent or the organization default is used instead.</p>
+conversation, an agent or the organization default is used instead.
+<img src="../assets/screenshots/admin-model-settings.png" alt="The settings of a model: display name, parameters and system prompt" /></p>
 </li>
 <li>
 <p><strong>Hide.</strong> The <em>Shown</em> switch removes a model of any provider, including the
@@ -335,7 +336,7 @@ against the quota too. In addition each user is rate-limited
 (<code>APP_RATE_LIMIT_PER_MINUTE</code>, 300; <code>APP_RATE_LIMIT_PER_MINUTE_STREAM</code>, 30).</p>
 <h2 id="a-first-day-checklist">A first-day checklist</h2>
 <ol>
-<li>Sign in to the Admin app. Check <strong>Models</strong> shows <em>Gateway available</em>.</li>
+<li>Sign in to the Admin app. Check <strong>Models</strong> shows <em>Models available</em>.</li>
 <li>Choose a default model and decide which groups may use which models.</li>
 <li>In <strong>Groups → Default permissions</strong> keep <code>chat.send</code> and add only what everyone
 should have.</li>
