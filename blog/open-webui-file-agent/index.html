@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI agent for files that stays inside your network</title>
+<meta name="description" content="How we connected the hsr agent to Open WebUI: a separate sandbox for each user, no internet access, no model key inside. What it protects from, what it doesn't, and how to run it in an isolated network.">
+<link rel="canonical" href="https://tsrman.github.io/blog/open-webui-file-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An AI agent for files that stays inside your network">
+<meta property="og:description" content="hsr in Open WebUI: a separate sandbox for each user, with no internet access and no model key.">
+<meta property="og:url" content="https://tsrman.github.io/blog/open-webui-file-agent/">
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --ink: #1c1e21; --quiet: #5b6068; --line: #d5d8dd; --tint: #f4f5f7; --edge: #9aa0a8; --link: #1f63d1; --main: #dde9fc; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181b; --ink: #e8eaed; --quiet: #a6acb5; --line: #363a41; --tint: #1f2226; --edge: #767d87; --link: #82b1ff; --main: #22375a; } }
+  body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 3rem auto; padding: 0 1.2rem; line-height: 1.6; background: var(--bg); color: var(--ink); }
+  a { color: var(--link); }
+  h1 { line-height: 1.2; margin-bottom: .4rem; }
+  h2 { margin-top: 2.6rem; line-height: 1.3; }
+  .meta { color: var(--quiet); margin-top: 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .8rem .55rem 0; border-bottom: 1px solid var(--line); }
+  td:first-child { width: 36%; }
+  code { background: var(--tint); padding: .1em .3em; border-radius: 4px; font-size: .9em; overflow-wrap: anywhere; }
+  li { margin: .35rem 0; }
+  figure { margin: 1.4rem 0; }
+  figcaption { color: var(--quiet); font-size: .9rem; margin-top: .4rem; }
+  svg { display: block; width: 100%; min-width: 36rem; height: auto; }
+  svg text { fill: var(--ink); font-size: 13px; text-anchor: middle; }
+  svg .n { font-weight: 600; }
+  svg .q { fill: var(--quiet); font-size: 12px; }
+  svg .s { text-anchor: start; }
+  svg .p { fill: var(--tint); stroke: var(--line); }
+  svg .b { fill: var(--bg); stroke: var(--edge); }
+  svg .m { fill: var(--main); stroke: var(--link); stroke-width: 2; }
+  svg .d { fill: none; stroke: var(--edge); stroke-dasharray: 4 4; }
+  svg .l { fill: none; stroke: var(--edge); stroke-width: 1.25; }
+  svg .h { fill: var(--edge); }
+</style>
+</head>
+<body>
+<p><a href="/">tsrman.github.io</a></p>
+<article>
+<h1>An AI agent for files that stays inside your network</h1>
+<p class="meta"><time datetime="2026-12-26">December 26, 2026</time> · hsr 0.7.74</p>
+
+<p>We made it possible to attach a file in Open WebUI, ask for “translate this drawing” or “turn this into a report”, and get a finished document back. The agent’s code runs in a separate sandbox for each user, with no internet access and no model key. This post covers why we built it, how it works, and where its protection ends.</p>
+
+<h2>Why we built it</h2>
+<p>A chat with a language model is good at answering questions, but real work usually starts and ends with a file. People don’t want a summary of a spreadsheet, they want a new spreadsheet. They don’t want a translation in the chat, they want the drawing with its labels translated.</p>
+<p>To do that, the model has to run code. Running it on a shared server is risky: the model writes the code, and even the text inside a document someone sent can steer it. Many organizations also can’t send work files to someone else’s cloud.</p>
+<p>So we combined three things: the familiar <a href="https://github.com/open-webui/open-webui">Open WebUI</a> chat, the hsr agent, and a separate sandbox for each user. hsr is our Rust rewrite of <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>. It ships as a single executable and is open source under the MIT license.</p>
+
+<h2>What the agent can do</h2>
+<table>
+<tr><th>Files</th><th>What you can ask for</th></tr>
+<tr><td>Excel, Word, PowerPoint</td><td>read them or create new ones; change the text of an existing Word file without breaking its formatting</td></tr>
+<tr><td>PDF</td><td>read, create, merge, write a translation over the pages</td></tr>
+<tr><td>DWG and DXF drawings</td><td>read labels, dimensions and tables; replace labels with a translation</td></tr>
+<tr><td>Scans and images</td><td>recognize text, if the model accepts images</td></tr>
+<tr><td>Audio and video</td><td>transcribe speech, build a guide with screenshots</td></tr>
+<tr><td>MSG and EML emails</td><td>read them together with their attachments</td></tr>
+</table>
+<p>The agent also searches Open WebUI knowledge bases and calls tools of the MCP servers connected to it.</p>
+<p>An example: in a one-page test drawing, 16 labels were drawn as lines rather than stored as text. The model found them, translated them from English and Chinese, and put the Russian text in the same places in a minute and a half.</p>
+
+<h2>How it works</h2>
+<figure>
+<div class="scroll"><svg viewBox="0 0 760 460" role="img" aria-labelledby="dt dd"><title id="dt">A sandbox can reach only the broker</title><desc id="dd">The browser talks to Open WebUI. Open WebUI calls knowledge bases and MCP servers and passes tasks to the broker. The broker calls the model server and starts a sandbox for each user, each in its own network without internet access.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="h"/></marker></defs><rect x="12" y="12" width="736" height="436" rx="12" class="p"/><text x="40" y="40" class="q s">Your network</text><path d="M170 90H230" class="l" marker-end="url(#a)"/><path d="M450 90H500" class="l" marker-end="url(#a)"/><path d="M340 120V190" class="l" marker-end="url(#a)"/><path d="M450 220H500" class="l" marker-end="url(#a)"/><path d="M340 250V290H190V340" class="l" marker-end="url(#a)"/><path d="M340 290H490V340" class="l" marker-end="url(#a)"/><rect x="40" y="60" width="130" height="60" rx="8" class="b "/><text x="105" y="94" class="n">Browser</text><rect x="230" y="60" width="220" height="60" rx="8" class="b "/><text x="340" y="85" class="n">Open WebUI</text><text x="340" y="104" class="q">chat, access rights, pipe.py</text><rect x="500" y="60" width="220" height="60" rx="8" class="b "/><text x="610" y="85" class="n">Knowledge bases, MCP</text><text x="610" y="104" class="q">with the rights of the user</text><text x="352" y="160" class="q s">signed token, valid for 60 seconds</text><rect x="230" y="190" width="220" height="60" rx="8" class="b m"/><text x="340" y="215" class="n">Broker</text><text x="340" y="234" class="q">model key, limits, quotas</text><rect x="500" y="190" width="220" height="60" rx="8" class="b "/><text x="610" y="215" class="n">Model server</text><text x="610" y="234" class="q">OpenAI-compatible</text><rect x="60" y="320" width="260" height="106" rx="8" class="d"/><rect x="80" y="340" width="220" height="60" rx="8" class="b "/><text x="190" y="365" class="n">Sandbox of user A</text><text x="190" y="384" class="q">hsr and only their files</text><text x="190" y="417" class="q">own network, no internet</text><rect x="360" y="320" width="260" height="106" rx="8" class="d"/><rect x="380" y="340" width="220" height="60" rx="8" class="b "/><text x="490" y="365" class="n">Sandbox of user B</text><text x="490" y="384" class="q">hsr and only their files</text><text x="490" y="417" class="q">own network, no internet</text></svg></div>
+<figcaption>A sandbox can reach only the broker.</figcaption>
+</figure>
+<ol>
+<li>The user attaches a file and describes the task in an ordinary chat.</li>
+<li>An Open WebUI function passes both to the broker.</li>
+<li>The broker starts that user’s container and puts the file in their workspace.</li>
+<li>The agent works inside the container. It reaches the model through the broker, which adds the key itself.</li>
+<li>Finished files come back to the chat as links.</li>
+</ol>
+<p>An idle container is removed after 15 minutes. The workspace stays for next time.</p>
+
+<h2>Security</h2>
+<p>We assume that the model can make mistakes and that a document can carry a malicious instruction. So the protection doesn’t depend on the model behaving well: the container limits what it can do.</p>
+<table>
+<tr><th>Risk</th><th>What limits it</th></tr>
+<tr><td>The model’s code harms the server</td><td>The container runs without root and without Linux capabilities, and its system files are read-only. Memory, CPU and the number of processes are capped</td></tr>
+<tr><td>Files leak to the internet</td><td>Each sandbox has its own internal network, and only the broker is reachable from it. The agent’s terminal and web requests are turned off</td></tr>
+<tr><td>One user sees another user’s files</td><td>Every user has their own container, network and workspace</td></tr>
+<tr><td>The model key leaks</td><td>The broker keeps the key. The sandbox gets a random token that works only for that sandbox</td></tr>
+<tr><td>Someone poses as another user</td><td>The broker accepts only a signed token, valid for 60 seconds</td></tr>
+<tr><td>A document pushes the agent into an unwanted action</td><td>Before calling an MCP tool, the agent shows the parameters and asks for permission. Only tools on the administrator’s list run without asking</td></tr>
+<tr><td>The agent gets stuck in a loop</td><td>Run time, the number of model calls and the workspace size are all limited</td></tr>
+</table>
+<p>An end-to-end test checks the isolation on a real Open WebUI. From inside a sandbox it tries to reach the internet, a neighboring sandbox, Open WebUI, the host and the broker’s control API, and to read the provider key. All of these attempts must fail.</p>
+
+<h3>What this protection doesn’t cover</h3>
+<ul>
+<li><strong>The broker controls Docker, which means root on its host.</strong> Never expose its port. A separate server behind HTTPS is the safer choice.</li>
+<li><strong>Containers share the host’s kernel.</strong> If you can’t trust your users, add gVisor. There is a setting for it, but we haven’t tested that combination ourselves yet.</li>
+<li><strong>The model sees the contents of the files.</strong> If the model server is external, the data goes there.</li>
+<li><strong>Open WebUI administrators remain trusted.</strong> Open WebUI functions can read the broker’s secret, so only administrators should be able to add them.</li>
+<li><strong>Text painted over in a PDF isn’t removed.</strong> The old text stays inside the file, so don’t use this to hide confidential data.</li>
+</ul>
+
+<h2>Running in an isolated network</h2>
+<p>The setup is designed for networks with no internet access. The sandbox doesn’t need the internet anyway, and the broker contacts only the servers whose addresses you configure.</p>
+<h3>What you need inside the network</h3>
+<ul>
+<li>Open WebUI and Docker 28 or later;</li>
+<li>a model server with an OpenAI-compatible API and tool calling, plus image support for scans and pictures;</li>
+<li>a speech recognition server, if you need audio and video;</li>
+<li>your MCP servers, if you use any.</li>
+</ul>
+<h3>How to bring it in</h3>
+<ol>
+<li>On a machine with internet access, pull the broker and hsr images of the same version and save them with <code>docker save</code>.</li>
+<li>Transfer the archive according to your own rules. Load it with <code>docker load</code> or push it to an internal registry.</li>
+<li>Pin the version in <code>HSR_IMAGE</code> and <code>HSR_BROKER_IMAGE</code>.</li>
+<li>Set the internal address of the model in <code>HSR_UPSTREAM_BASE_URL</code>.</li>
+<li>If your own authority issues the certificates, point <code>HSR_UPSTREAM_CA_FILE</code> to its file. Certificate checks stay on.</li>
+</ol>
+<p>With the model inside as well, the contents of the files never leave the network. Open WebUI makes some network requests of its own; its documentation explains how to turn them off.</p>
+<p>You can also build the images from source. That requires access to Rust, Python and Debian packages, or to internal mirrors of them.</p>
+
+<h2>What it can’t do yet</h2>
+<ul>
+<li>The sandbox has no <code>pandas</code>, <code>numpy</code> or <code>openpyxl</code>: code runs in the built-in RustPython, and hsr’s own functions handle office files.</li>
+<li>In drawings only the labels change; lines and shapes stay as they are.</li>
+<li>Python tools from Workspace → Tools and OpenAPI servers are not available to the agent.</li>
+<li>Workspaces are never removed automatically, so keep an eye on disk space.</li>
+<li>We haven’t yet tested large drawings with hundreds of labels, or heavy load.</li>
+</ul>
+
+<h2>How to try it</h2>
+<p>You need Open WebUI running under Docker Compose; we tested with version 0.12.5. Add one Compose file, four settings and a function from <a href="https://github.com/tsrman/hermes-rs/tree/main/deploy/openwebui">deploy/openwebui</a>. The detailed guide there is in Russian for now.</p>
+<p>Then attach a small file and ask: “Turn this file into an Excel spreadsheet.”</p>
+<p>Code and releases: <a href="https://github.com/tsrman/hermes-rs">github.com/tsrman/hermes-rs</a>. This post describes version 0.7.74.</p>
+</article>
+</body>
+</html>
