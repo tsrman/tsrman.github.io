@@ -71,11 +71,11 @@
 
 <!-- ================= DOWNLOAD (shared) ================= -->
 <div class="download">
-  <strong>Скачать / Download / دانلود — Car Rules Voice v1.60</strong>
+  <strong>Скачать / Download / دانلود — Car Rules Voice v1.61</strong>
   <ul>
-    <li>🇷🇺 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.60/CarRulesVoice-1.60-ru-release.apk">CarRulesVoice-1.60-ru-release.apk</a> — русский голос / Russian voice</li>
-    <li>🇬🇧 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.60/CarRulesVoice-1.60-en-release.apk">CarRulesVoice-1.60-en-release.apk</a> — English voice</li>
-    <li>🇮🇷 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.60/CarRulesVoice-1.60-fa-release.apk">CarRulesVoice-1.60-fa-release.apk</a> — فارسی / Persian voice</li>
+    <li>🇷🇺 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.61/CarRulesVoice-1.61-ru-release.apk">CarRulesVoice-1.61-ru-release.apk</a> — русский голос / Russian voice</li>
+    <li>🇬🇧 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.61/CarRulesVoice-1.61-en-release.apk">CarRulesVoice-1.61-en-release.apk</a> — English voice</li>
+    <li>🇮🇷 <a href="https://github.com/tsrman/car-rules-voice-releases/releases/download/v1.61/CarRulesVoice-1.61-fa-release.apk">CarRulesVoice-1.61-fa-release.apk</a> — فارسی / Persian voice</li>
   </ul>
   <small>Выберите APK того языка, на котором будете произносить голосовые команды. · Choose the APK matching the language you will speak voice commands in. · APK را متناسب با زبانی که فرمان صوتی می‌گویید انتخاب کنید. · Android 10+ (Seres M5).</small>
 </div>
@@ -369,6 +369,7 @@ SHA-256 <code>22d9cb8f383beeed496f2acd642e5e23278fa214c512dde848b6501e47c9ab45</
 
 <h2>История изменений</h2>
 <ul>
+<li><strong>v1.61</strong> — повышена надёжность включения VR-компаньона после перезагрузки ГУ: вместо одной проверки на 10-й секунде сервис наблюдает за статусом на 10, 25, 45 и 75 с (+ финальный повтор) и ловит позднее отключение прошивкой; добавлена проверка и автовосстановление в watchdog <code>RulesService</code> (до 3 попыток с паузой 60 с); добавлены повторы DoIP (до 3 попыток) и ожидание поднятия <code>adbd</code> до 12 с; исправлен досрочный 5-секундный таймаут <code>runShell</code> (увеличен до 15 с, фильтрация по id потока); введена общая блокировка DoIP/ADB (<code>AdbSession</code>) против гонок с перезапуском KikaIME; результат включения (или причина ошибки) пишется в журнал приложения.</li>
 <li><strong>v1.60</strong> — в действии «Зеркала: сложить / разложить» появился вариант «Переключить» (читает текущий статус и складывает или раскладывает зеркала); новое действие «Запустить правило» (в режиме «Условно» с проверкой условий целевого правила или «Безусловно»); необязательная ветка «Иначе (если условия не выполнены) → запустить правило» для цепочек <code>if / else</code> и <code>if / else if / else</code> (максимальная глубина вызовов — 5, с защитой от циклов).</li>
 <li><strong>v1.59</strong> — обход бага штатной клавиатуры KikaIME после переноса приложения на приборную панель и возврата обратно: при переносе и возврате программа автоматически перезапускает процесс клавиатуры через собственный ADB (если ADB выключен — временно включает его через DoIP и возвращает обратно), чтобы ввод текста не переставал работать; для сторонних клавиатур перезапуск пропускается.</li>
 <li><strong>v1.58</strong> — новый параметр «Обороты ДВС» (об/мин): отображается в карточке «Состояние автомобиля» на главном экране и доступен как числовой триггер и условие в правилах.</li>
@@ -666,6 +667,7 @@ trigger fires after a 0.4 s delay (waiting for a second press). So “1 click = 
 
 <h2>Changelog</h2>
 <ul>
+<li><strong>v1.61</strong> — more reliable VR companion enabling after a head-unit reboot: instead of a single check at 10 s, the boot service now checks at 10, 25, 45 and 75 s (plus a final retry) to catch late firmware disables; added watchdog recovery in <code>RulesService</code> (up to 3 attempts, 60 s cooldown); added DoIP retries (up to 3 attempts) and TCP connect retry for <code>adbd</code> up to 12 s; fixed the premature 5 s <code>runShell</code> timeout (raised to 15 s with stream-id filtering); added a shared DoIP/ADB lock (<code>AdbSession</code>) to avoid races with KikaIME restarts; companion enable outcome (or failure reason) is now logged to the app journal.</li>
 <li><strong>v1.60</strong> — “Mirrors: fold / unfold” now has a “Toggle” option (reads the current mirror state and flips it); new “Run another rule” action (“Conditional” to evaluate the target rule’s conditions, or “Unconditional”); optional “Else (when conditions are not met) → run rule” branch for <code>if / else</code> and <code>if / else if / else</code> chains (max call depth 5, with cycle protection).</li>
 <li><strong>v1.59</strong> — workaround for the stock KikaIME keyboard bug after moving an app to the instrument cluster and back: on both moves the app automatically restarts KikaIME through its own ADB (temporarily enabling ADB via DoIP and restoring it if it was off) so text input keeps working; skipped if a third-party keyboard is active.</li>
 <li><strong>v1.58</strong> — new “Engine RPM” parameter (rpm): shown live in the “Vehicle state” card on the main screen and available as a numeric trigger and condition in rules.</li>
@@ -959,6 +961,7 @@ SHA-256 <code dir="ltr">22d9cb8f383beeed496f2acd642e5e23278fa214c512dde848b6501e
 
 <h2>تاریخچهٔ تغییرات</h2>
 <ul>
+<li><strong>v1.61</strong> — پایداری بیشتر فعال‌سازی همراه VR پس از راه‌اندازی مجدد هد‌یونیت: به‌جای یک بررسی در ثانیهٔ ۱۰، سرویس بوت وضعیت را در ثانیه‌های ۱۰، ۲۵، ۴۵ و ۷۵ (+ یک تلاش نهایی) بررسی می‌کند تا غیرفعال‌سازی دیرهنگام سیستم‌عامل را هم بگیرد؛ بررسی و بازیابی خودکار به watchdog در <code>RulesService</code> اضافه شد (تا ۳ تلاش با فاصلهٔ ۶۰ ثانیه)؛ تلاش مجدد DoIP (تا ۳ بار) و انتظار اتصال <code>adbd</code> تا ۱۲ ثانیه اضافه شد؛ خطای قطع زودهنگام ۵ ثانیه‌ای <code>runShell</code> اصلاح شد (افزایش به ۱۵ ثانیه و فیلتر شناسهٔ جریان)؛ قفل مشترک DoIP/ADB (<code>AdbSession</code>) برای جلوگیری از تداخل با راه‌اندازی مجدد KikaIME اضافه شد؛ نتیجهٔ فعال‌سازی (یا دلیل خطا) در گزارش برنامه ثبت می‌شود.</li>
 <li><strong>v1.60</strong> — گزینهٔ «تعویض» به عمل «آینه‌ها: جمع کردن / باز کردن» اضافه شد (وضعیت فعلی آینه‌ها را می‌خواند و برعکس می‌کند)؛ عمل جدید «اجرای قانون دیگر» (در حالت «مشروط» با بررسی شرایط قانون مقصد یا «بدون شرط»)؛ شاخهٔ اختیاری «در غیر این صورت (وقتی شرایط برقرار نیست) → اجرای قانون» برای زنجیره‌های <code>if / else</code> و <code>if / else if / else</code> (حداکثر عمق فراخوانی ۵، با محافظت در برابر حلقه).</li>
 <li><strong>v1.59</strong> — رفع باگ صفحه‌کلید پیش‌فرض KikaIME پس از انتقال برنامه به صفحه کلاستر و بازگشت آن: در هر دو جهت، برنامه به‌طور خودکار فرایند صفحه‌کلید را از طریق ADB خود راه‌اندازی مجدد می‌کند (اگر ADB خاموش باشد، موقتاً با DoIP روشن و سپس دوباره خاموش می‌شود) تا ورود متن از کار نیفتد؛ در صورت استفاده از صفحه‌کلید دیگر، این کار انجام نمی‌شود.</li>
 <li><strong>v1.58</strong> — پارامتر جدید «دور موتور» (دور/دقیقه): به‌صورت زنده در کارت «وضعیت خودرو» در صفحهٔ اصلی نمایش داده می‌شود و به‌عنوان محرک و شرط عددی در قوانین در دسترس است.</li>
